@@ -49,6 +49,7 @@ internal static class SpellOrders
         SummonSpells.Install(assembly, harmony, Native.SpellType);
         CouncilBribes.Install(assembly, harmony);
         CouncilColonies.Install(assembly, harmony);
+        ColonyClocks.Install(assembly, harmony);
     }
 
     internal static bool IsLearned(Pawn caster, Def spell) => Native?.IsLearned(caster, spell) == true;
