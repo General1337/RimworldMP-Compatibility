@@ -58,7 +58,7 @@ namespace RimworldMultiplayer.Api
     public static class Multiplayer
     {
         /// <summary>The API version this library was built for.</summary>
-        public const int ApiVersion = 8;
+        public const int ApiVersion = 9;
 
         /// <summary>Whether the loaded host API actually has a public member.
         /// Works with older API versions, including early builds of API 5.</summary>
@@ -583,6 +583,25 @@ namespace RimworldMultiplayer.Api
         /// </summary>
         public static IDisposable ProductionScope(object producer) =>
             Has(8) && Supports(nameof(ProductionScope)) && Call(nameof(ProductionScope), producer) is IDisposable scope
+                ? scope : new NoScope();
+
+        /// <summary>
+        /// API 9. The colony that owns a thing in separate colonies: its colony number (as in
+        /// <see cref="MpPlayer.Colony"/>), 0 when shared or unowned, -1 outside separate colonies,
+        /// in single player or with an older host. A player's game reads the host's copy of the
+        /// owner table. Check <see cref="Supports"/> for availability.
+        /// </summary>
+        public static int ThingColony(object thing) =>
+            Available && Has(9) && Supports(nameof(ThingColony)) && Call(nameof(ThingColony), thing) is int colony ? colony : -1;
+
+        /// <summary>
+        /// API 9. Until the scope is disposed, that player colony's faction is the game's player
+        /// faction, as while one of its players' orders runs. Use it around native code that reads
+        /// the player faction on behalf of one colony. Dispose it on the thread that opened it.
+        /// Outside separate colonies, in single player or with an older host, a no-op scope.
+        /// </summary>
+        public static IDisposable ColonyScope(object faction) =>
+            Available && Has(9) && Supports(nameof(ColonyScope)) && Call(nameof(ColonyScope), faction) is IDisposable scope
                 ? scope : new NoScope();
 
         /// <summary>

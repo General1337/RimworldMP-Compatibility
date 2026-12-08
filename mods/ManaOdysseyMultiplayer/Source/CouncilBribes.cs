@@ -10,7 +10,6 @@ namespace ManaOdysseyMultiplayer;
 internal static class CouncilBribes
 {
     private static Bindings? Native;
-    private static PublishedOwnership? Ownership;
     private static string? QuoteAction;
     private static string? PayAction;
     private static string? DemandAction;
@@ -28,7 +27,9 @@ internal static class CouncilBribes
     {
         if (!Multiplayer.Supports(nameof(Multiplayer.RegisterLocalMethod)) ||
             Bindings.From(assembly) is not { } native ||
-            PublishedOwnership.FromLoadedBuild() is not { } ownership ||
+            // API 9: the colony that owns each stack and a colony faction scope.
+            !Multiplayer.Supports(nameof(Multiplayer.ThingColony)) ||
+            !Multiplayer.Supports(nameof(Multiplayer.ColonyScope)) ||
             Multiplayer.RegisterLocalMethod(typeof(Confirmation), nameof(Confirmation.Pay))?
                 .StartsWith("installed|", StringComparison.Ordinal) != true)
             return;
@@ -46,7 +47,6 @@ internal static class CouncilBribes
         OpenFeeAction = Multiplayer.RegisterAction(typeof(CouncilBribes), nameof(PanelFee),
             policy: ActionPolicy.CancelNullArguments);
         Native = native;
-        Ownership = ownership;
         harmony.Patch(native.ClickBribe, prefix: new HarmonyMethod(typeof(CouncilBribes), nameof(AskHost)));
         harmony.Patch(native.BribeMap, prefix: new HarmonyMethod(typeof(CouncilBribes), nameof(UseQuotedMap)));
         if (!string.IsNullOrEmpty(OpenFeeAction))
@@ -194,7 +194,6 @@ internal static class CouncilBribes
             notoriety = state;
         }
 
-        if (member.Colony > 0 && Ownership?.Rules.GetValue(null) == null) return false;
         scope = new PaymentScope(map, member.Colony, owner);
         return true;
     }
@@ -258,14 +257,9 @@ internal static class CouncilBribes
         __result = options;
     }
 
-    internal static IDisposable? EnterEventColony(Faction owner) =>
-        Ownership?.FactionScope.Invoke(new object[] { owner }) as IDisposable;
+    internal static IDisposable EnterEventColony(Faction owner) => Multiplayer.ColonyScope(owner);
 
-    internal static int OwnerOf(Thing thing)
-    {
-        if (Ownership is not { } ownership || ownership.Rules.GetValue(null) is not { } rules) return -1;
-        return ownership.Owner.Invoke(rules, new object[] { thing }) is int owner ? owner : -1;
-    }
+    internal static int OwnerOf(Thing thing) => Multiplayer.ThingColony(thing);
 
     private static bool HasPawn(Map map, int player) => map.IsPlayerHome &&
         map.mapPawns.AllPawnsSpawned.Any(pawn => pawn.RaceProps.Humanlike && !pawn.IsPrisoner &&
@@ -303,30 +297,6 @@ internal static class CouncilBribes
                 AnswerDemand(Map, Id, pay);
             else
                 Multiplayer.RequestAction(DemandAction!, 1, new object?[] { Map, Id, pay });
-        }
-    }
-
-    // Steam 0.54's control and use queries also permit taking shared or loose
-    // items. A bribe needs the actual owner of a stack. Read the existing
-    // owner table only on the exact Workshop module whose contract we tested.
-    private sealed record PublishedOwnership(PropertyInfo Rules, MethodInfo Owner, ConstructorInfo FactionScope)
-    {
-        private static readonly Guid Workshop054 = new("650db408-0d8e-4045-9ae4-0b32cb63c4f8");
-
-        internal static PublishedOwnership? FromLoadedBuild()
-        {
-            var multiplayer = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(assembly =>
-                assembly.GetName().Name == "ColonyTogether.Prototype" &&
-                assembly.ManifestModule.ModuleVersionId == Workshop054);
-            var context = multiplayer?.GetType("ColonyTogether.OwnershipContext");
-            var rules = context == null ? null : AccessTools.DeclaredProperty(context, "Rules");
-            var owner = rules == null ? null : AccessTools.DeclaredMethod(rules.PropertyType, "Owner", new[] { typeof(Thing) });
-            var scope = multiplayer?.GetType("ColonyTogether.ColonyFactions+Scope");
-            var enter = scope != null && typeof(IDisposable).IsAssignableFrom(scope)
-                ? AccessTools.DeclaredConstructor(scope, new[] { typeof(Faction) })
-                : null;
-            return rules?.GetMethod is { IsStatic: true } && owner is { IsStatic: false } &&
-                owner.ReturnType == typeof(int) && enter != null ? new(rules, owner, enter) : null;
         }
     }
 
