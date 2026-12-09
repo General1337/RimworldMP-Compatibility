@@ -2,7 +2,7 @@
   "mod": "MANA ODYSSEY",
   "workshop": "3846855664",
   "status": "partial",
-  "covers": "On Mana Odyssey 1.0.4 and Workshop Multiplayer 0.54, the tested native spells, Spellforge, Warden ring, Far Sight levels, summon controls and same-map caravan round trip work. The host and both guests keep independent Council scores, quotes and silver. The tested fine, census, warrant, legacy save and first-time late join preserve their original colony.",
-  "missing": "Additional Council event and response paths, summon map closure and transport, remaining artefact and grimoire paths, and optional integrations need qualification.",
+  "covers": "On Mana Odyssey 1.0.4 and Workshop Multiplayer 0.54, the tested native spells, Spellforge, Warden ring, Far Sight levels, summon controls and same-map caravan round trip work. The host and both guests keep independent Council scores, quotes and silver. The tested fine, census, warrant, legacy save and first-time late join preserve their original colony. For the host, a joined player and a late player: Council kidnap, task force and edict squads attack only the acting colony and only that player gets the letter; a refused fine turns the squad on that colony; artefact burn, sickness and stun prices land once; the Black Standard's soldier goes into the Shadow Keep and back; a new colony mage gets no stranger kit; grimoires from quests, trader stock and stranger mages match; the free slot letter reaches only its owner.",
+  "missing": "A second joined player's pod, mage training, the artefact army apart from the Black Standard, generated artefact stock and optional integrations need qualification.",
   "packageId": "rimworldmultiplayer.manaodyssey"
 }
