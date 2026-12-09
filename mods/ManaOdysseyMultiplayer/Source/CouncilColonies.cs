@@ -24,6 +24,7 @@ internal static class CouncilColonies
     private static Type? demandLetterType;
 
     [ThreadStatic] private static Faction? faction;
+    [ThreadStatic] private static int eventDepth;
 
     internal static bool Separate => native != null && Multiplayer.InSession &&
         (Find.FactionManager?.AllFactionsListForReading.Count(owner => owner.IsPlayer) > 1 ||
@@ -232,10 +233,18 @@ internal static class CouncilColonies
 
     private static void Restore(Scope? __state) => __state?.Dispose();
 
-    private static void ForCouncilEvent(out IDisposable? __state) =>
+    private static void ForCouncilEvent(out IDisposable? __state)
+    {
         __state = Separate && Multiplayer.IsHost ? CouncilBribes.EnterEventColony(ViewFaction) : null;
+        if (__state != null) eventDepth++;
+    }
 
-    private static void RestoreEventColony(IDisposable? __state) => __state?.Dispose();
+    private static void RestoreEventColony(IDisposable? __state)
+    {
+        if (__state == null) return;
+        eventDepth--;
+        __state.Dispose();
+    }
 
     private static bool TickColonies(GameComponent __instance)
     {
@@ -362,9 +371,12 @@ internal static class CouncilColonies
         demandId!.SetValue(__instance, __result);
     }
 
+    // Demand letters and every letter a Council event sends (squad arrivals, the census) point at the
+    // colony the event is about. Otherwise they point only at Council pawns and no player is shown them.
     private static void TargetDemandToColony(Letter let)
     {
-        if (Separate && Multiplayer.IsHost && let.GetType() == demandLetterType && Anchor(ViewFaction) is { } pawn)
+        if (Separate && Multiplayer.IsHost && (eventDepth > 0 || let.GetType() == demandLetterType) &&
+            Anchor(ViewFaction) is { } pawn)
             SetTargets(let, pawn);
     }
 
