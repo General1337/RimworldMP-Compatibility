@@ -58,7 +58,7 @@ namespace RimworldMultiplayer.Api
     public static class Multiplayer
     {
         /// <summary>The API version this library was built for.</summary>
-        public const int ApiVersion = 9;
+        public const int ApiVersion = 10;
 
         /// <summary>Whether the loaded host API actually has a public member.
         /// Works with older API versions, including early builds of API 5.</summary>
@@ -603,6 +603,17 @@ namespace RimworldMultiplayer.Api
         public static IDisposable ColonyScope(object faction) =>
             Available && Has(9) && Supports(nameof(ColonyScope)) && Call(nameof(ColonyScope), faction) is IDisposable scope
                 ? scope : new NoScope();
+
+        /// <summary>
+        /// API 10. Your mod's game, world or map component changed outside a player's order
+        /// (for example it made a new definition at run time): on the host it is sent to players
+        /// on the next frame instead of the regular round of shared records. Call it after the
+        /// change. Returns true when the send was queued; false on a player's game, in single
+        /// player, while a save is loading (the load sends everything anyway), for any other
+        /// object, or with an older host. Check <see cref="Supports"/> for availability.
+        /// </summary>
+        public static bool SendNow(object component) =>
+            Available && Has(10) && Supports(nameof(SendNow)) && Call(nameof(SendNow), component) is bool queued && queued;
 
         /// <summary>
         /// Fields of your mod's settings that stay each player's own (zoom, layout, cursor style):

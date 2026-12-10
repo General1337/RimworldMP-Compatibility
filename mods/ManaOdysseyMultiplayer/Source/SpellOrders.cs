@@ -52,9 +52,11 @@ internal static class SpellOrders
         ColonyClocks.Install(assembly, harmony);
         KeepOrders.Install(assembly, harmony);
         StrangerTraining.Install(assembly, harmony);
+        ForgedDefinitions.Install(assembly, harmony);
 
         // Tell Rimworld Multiplayer that this add-on handles Mana Odyssey itself, so
-        // its built-in fallback for Mana Odyssey casts and stranger training stands aside.
+        // its built-in fallback for Mana Odyssey casts, stranger training and forged
+        // definitions on reload stands aside.
         if (Multiplayer.Supports(nameof(Multiplayer.RegisterCompatibilityFor)))
             Multiplayer.RegisterCompatibilityFor(typeof(SpellOrders), Package);
     }
