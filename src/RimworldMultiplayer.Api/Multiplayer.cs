@@ -616,6 +616,21 @@ namespace RimworldMultiplayer.Api
             Available && Has(10) && Supports(nameof(SendNow)) && Call(nameof(SendNow), component) is bool queued && queued;
 
         /// <summary>
+        /// API 10. Your game component makes definitions while the game runs (a spell forge, a
+        /// recipe editor) that other saved records name. Players receive and load it before
+        /// the records that use its definitions, a player's edit to it goes to the host before
+        /// edits that use them, and its own loading code runs instead of a reset to fresh
+        /// values. Call it once at startup. Returns "installed|applied", "refused|reason", or
+        /// null in single player or with an older host.
+        /// </summary>
+        public static string? RegisterDefinitionProvider(Type gameComponent)
+        {
+            if (gameComponent == null) throw new ArgumentNullException(nameof(gameComponent));
+            return Available && Has(10) && Supports(nameof(RegisterDefinitionProvider))
+                ? Call(nameof(RegisterDefinitionProvider), gameComponent) as string : null;
+        }
+
+        /// <summary>
         /// Fields of your mod's settings that stay each player's own (zoom, layout, cursor style):
         /// players are not asked to match the host's values for them. Needs API 5.
         /// </summary>

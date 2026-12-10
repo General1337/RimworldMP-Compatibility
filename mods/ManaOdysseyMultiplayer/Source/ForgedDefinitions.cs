@@ -17,6 +17,11 @@ namespace ManaOdysseyMultiplayer;
 // multiplayer game, this patch hands back the Def that already exists for an identical
 // recipe.
 //
+// RegisterDefinitionProvider tells Rimworld Multiplayer that other records name the
+// Spellforge's definitions. Players then load the Spellforge before those records, a
+// player's Spellforge edit reaches the host before the orders that use its spells, and
+// the Spellforge's own loading code runs on every reload.
+//
 // When a new spell is forged, Multiplayer.SendNow asks the host to send the Spellforge to
 // players on the next frame, so a pawn told to cast the new spell on a player's game
 // already knows its definition.
@@ -34,6 +39,7 @@ internal static class ForgedDefinitions
         forge = assembly.GetType("ManaOdyssey.Forge.GameComponent_Spellforge");
         var recipe = assembly.GetType("ManaOdyssey.Forge.SpellRecipe");
         if (forge == null || recipe == null) return;
+        Multiplayer.RegisterDefinitionProvider(forge);
         var register = AccessTools.DeclaredMethod(forge, "Register", new[] { recipe });
         sameAs = AccessTools.DeclaredMethod(recipe, "SameAs", new[] { recipe });
         defName = AccessTools.DeclaredProperty(recipe, "DefName");
