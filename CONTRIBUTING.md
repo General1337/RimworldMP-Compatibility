@@ -74,6 +74,10 @@ This guide is for mod authors. It explains how to make your own mod, or a patch 
 
 Only the host simulates the world. Every player's game shows a copy of the host's world, kept up to date by Rimworld Multiplayer. When a player clicks something, the click is sent to the host, the host does it, and the result reaches everyone. Most mods work unchanged because their effects happen inside the host's world. A mod needs help only when its interface changes the world directly (a button that edits a pawn from its own drawing code) or when it keeps important state in static fields players need.
 
+### Find what your mod needs
+
+Turn on RimWorld's developer mode and press Ctrl+Backslash to open the modder helper. It lists mod buttons a player clicked and where they ran, edits a mod's overlay made on a player's game that never reached the host, and errors on a player's game that start in a mod method. For the selected thing and the current map it shows which mod fields come from the host and which stay on each game. Where a declaration would change a row, the row shows it as one line to paste.
+
 ### Three ways to add support
 
 | You want to | Use | Players need |
@@ -84,7 +88,7 @@ Only the host simulates the world. Every player's game shows a copy of the host'
 
 #### 1. Your own mod: the API library
 
-Reference the SDK under `src/RimworldMultiplayer.Api` and ship its built `RimworldMultiplayer.Api.v8.dll` in your mod's `Assemblies` folder. The SDK still uses the `RimworldMultiplayer.Api` namespace. Call it from your mod's constructor or a `[StaticConstructorOnStartup]` class:
+Reference the SDK under `src/RimworldMultiplayer.Api` and ship its built `RimworldMultiplayer.Api.v9.dll` in your mod's `Assemblies` folder. The SDK still uses the `RimworldMultiplayer.Api` namespace. Call it from your mod's constructor or a `[StaticConstructorOnStartup]` class:
 
 ```csharp
 using RimworldMultiplayer.Api;
