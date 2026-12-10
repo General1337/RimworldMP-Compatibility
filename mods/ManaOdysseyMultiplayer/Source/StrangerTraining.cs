@@ -1,7 +1,6 @@
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
-using RimworldMultiplayer.Api;
 using Verse;
 
 namespace ManaOdysseyMultiplayer;
@@ -27,9 +26,11 @@ internal static class StrangerTraining
         harmony.Patch(train, prefix: new HarmonyMethod(typeof(StrangerTraining), nameof(OnlyRealStrangers)));
     }
 
-    // Returning false skips Mana Odyssey's training for this pawn.
+    // Returning false skips Mana Odyssey's training for this pawn. There is no
+    // "in a multiplayer game" check on purpose: a player's world load runs before the
+    // session counts as started, and that load is exactly when the mix-up happens. In
+    // single player no other player colony exists, so the check changes nothing there.
     private static bool OnlyRealStrangers(ThingComp __instance) =>
-        !Multiplayer.InSession ||
         __instance.parent is not Pawn { RaceProps.Humanlike: true, Faction: { } faction } ||
         !faction.def.isPlayer || faction == Faction.OfPlayer;
 }
