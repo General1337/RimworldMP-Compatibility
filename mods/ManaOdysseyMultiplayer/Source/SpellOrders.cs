@@ -51,6 +51,12 @@ internal static class SpellOrders
         CouncilColonies.Install(assembly, harmony);
         ColonyClocks.Install(assembly, harmony);
         KeepOrders.Install(assembly, harmony);
+        StrangerTraining.Install(assembly, harmony);
+
+        // Tell Rimworld Multiplayer that this add-on handles Mana Odyssey itself, so
+        // its built-in fallback for Mana Odyssey casts and stranger training stands aside.
+        if (Multiplayer.Supports(nameof(Multiplayer.RegisterCompatibilityFor)))
+            Multiplayer.RegisterCompatibilityFor(typeof(SpellOrders), Package);
     }
 
     internal static bool IsLearned(Pawn caster, Def spell) => Native?.IsLearned(caster, spell) == true;
