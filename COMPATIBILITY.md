@@ -1,6 +1,6 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,674 mods. Updated December 6, 2026.
+2,674 mods. Updated December 11, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
@@ -166,6 +166,103 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Doors Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1316188771) | Broken upstream | Dec&nbsp;1,&nbsp;2026 | — |
 | [Monster Hunter RimWorld](https://steamcommunity.com/sharedfiles/filedetails/?id=2798478679) | Broken upstream | Dec&nbsp;1,&nbsp;2026 | — |
 | [One with Death](https://steamcommunity.com/sharedfiles/filedetails/?id=3448902635) | Broken upstream | Dec&nbsp;1,&nbsp;2026 | — |
+
+## Provisional results from the December 10-11 test push
+
+An automatic two-player test ran these mods on December 10 and 11, 2026: a host and a joined player with separate colonies, a late joiner, a rejoin and a save. Every result here is provisional. Tests built from each mod's own code have not run yet, so none of these mods is listed as working. Mods that were only tested inside a larger group with a problem are not listed.
+
+| Mod | Result | What players may see | Tested |
+| --- | --- | --- | --- |
+| [&#91;sbz&#93; Fridge](https://steamcommunity.com/sharedfiles/filedetails/?id=3486264784) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [&#91;sbz&#93; Workbench Shelf](https://steamcommunity.com/sharedfiles/filedetails/?id=3484671309) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [Adaptive Old Simple Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3525371196) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [Adaptive Simple Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3297307747) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [Alpha Random](https://steamcommunity.com/sharedfiles/filedetails/?id=3642631969) | Provisional: no problem found | — | Dec&nbsp;10,&nbsp;2026 |
+| [Colored deep resources](https://steamcommunity.com/sharedfiles/filedetails/?id=3203269467) | Provisional: no problem found | — | Dec&nbsp;10,&nbsp;2026 |
+| [Cuter Biotech Cat/Dog Ear Replacer](https://steamcommunity.com/sharedfiles/filedetails/?id=2878864038) | Provisional: no problem found | — | Dec&nbsp;10,&nbsp;2026 |
+| [Dark Ages : Crypts and Tombs](https://steamcommunity.com/sharedfiles/filedetails/?id=2963826335) | Provisional: no problem found | — | Dec&nbsp;10,&nbsp;2026 |
+| [Korg Xenotype](https://steamcommunity.com/sharedfiles/filedetails/?id=3793104547) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [Mech Work Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3268299107) | Provisional: no problem found | — | Dec&nbsp;10,&nbsp;2026 |
+| [Mod Options Sort](https://steamcommunity.com/sharedfiles/filedetails/?id=2910865748) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [Nice Bill Tab - Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3721023311) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [Shuttle Dock](https://steamcommunity.com/sharedfiles/filedetails/?id=3648642429) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Furniture Expanded - Medical Module](https://steamcommunity.com/sharedfiles/filedetails/?id=1718191613) | Provisional: no problem found | — | Dec&nbsp;10,&nbsp;2026 |
+| [Warehouse Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3519963835) | Provisional: no problem found | — | Dec&nbsp;11,&nbsp;2026 |
+| [&#91;LTO&#93; Colony Groups](https://steamcommunity.com/sharedfiles/filedetails/?id=2345493945) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Allies are Helpful](https://steamcommunity.com/sharedfiles/filedetails/?id=3534920369) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Almost There! Fork](https://steamcommunity.com/sharedfiles/filedetails/?id=3515165298) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Build From Inventory - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3534185281) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Bunk Beds](https://steamcommunity.com/sharedfiles/filedetails/?id=2961752749) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Customize Weapon](https://steamcommunity.com/sharedfiles/filedetails/?id=3550585103) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Dubs Skylights](https://steamcommunity.com/sharedfiles/filedetails/?id=833899765) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [EdB Prepare Carefully](https://steamcommunity.com/sharedfiles/filedetails/?id=735106432) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [EndlessGrowth](https://steamcommunity.com/sharedfiles/filedetails/?id=2894401734) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Food Poisoning Stack Fix (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2843483188) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Fortifications - Medieval](https://steamcommunity.com/sharedfiles/filedetails/?id=2501486827) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Gravship Raids](https://steamcommunity.com/sharedfiles/filedetails/?id=3767338163) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Holsters](https://steamcommunity.com/sharedfiles/filedetails/?id=2610120706) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Injured Carry](https://steamcommunity.com/sharedfiles/filedetails/?id=2413690575) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Just Put It Over There](https://steamcommunity.com/sharedfiles/filedetails/?id=2856471776) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Keep Converting](https://steamcommunity.com/sharedfiles/filedetails/?id=3461478214) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Level Up!](https://steamcommunity.com/sharedfiles/filedetails/?id=1701592470) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [LightsOut](https://steamcommunity.com/sharedfiles/filedetails/?id=2584269293) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Misc. Training](https://steamcommunity.com/sharedfiles/filedetails/?id=717575199) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Music Manager (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3220120457) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Need Bar Overflow](https://steamcommunity.com/sharedfiles/filedetails/?id=2566316158) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [No Random Relations](https://steamcommunity.com/sharedfiles/filedetails/?id=2583377522) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Non uno Pinata (don't drop items)](https://steamcommunity.com/sharedfiles/filedetails/?id=1778821244) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Pick Up And Haul - Obsolete](https://steamcommunity.com/sharedfiles/filedetails/?id=3526273433) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Priority Treatment Ressurected](https://steamcommunity.com/sharedfiles/filedetails/?id=3009738919) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Prosthetic No Missing Body Parts (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2739055353) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Quarry &#91;Adopted&#93;](https://steamcommunity.com/sharedfiles/filedetails/?id=2007576583) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Readable Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=3762441264) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [RimSaves](https://steamcommunity.com/sharedfiles/filedetails/?id=1713367505) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Show Buildable Material Count](https://steamcommunity.com/sharedfiles/filedetails/?id=3245101540) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Smarter Deconstruction and Mining (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3261302741) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Smarter Visitors](https://steamcommunity.com/sharedfiles/filedetails/?id=3012491521) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [SQUISHY Ranged](https://steamcommunity.com/sharedfiles/filedetails/?id=3833016652) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [TDS Bug Fixes - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3529433984) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Backgrounds Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2775017012) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Furniture Expanded - Farming](https://steamcommunity.com/sharedfiles/filedetails/?id=1957158779) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Storytellers Expanded - Winston Waves](https://steamcommunity.com/sharedfiles/filedetails/?id=3215569151) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Weapons Expanded - Tribal](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918552) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [War Crimes Expanded 2 Core (Updated)](https://steamcommunity.com/sharedfiles/filedetails/?id=3032870787) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Worldbuilder](https://steamcommunity.com/sharedfiles/filedetails/?id=3522102833) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [Yet Another Research Tree (YART)](https://steamcommunity.com/sharedfiles/filedetails/?id=3745434121) | Provisional: partly tested | Some of its buttons or settings were not tested. | Dec&nbsp;10,&nbsp;2026 |
+| [&#91;OA&#93;Ratkin Gene Expand](https://steamcommunity.com/sharedfiles/filedetails/?id=3300291918) | Provisional: problem found | The host's and joined player's games drift apart. | Dec&nbsp;11,&nbsp;2026 |
+| [Alpha Mechs](https://steamcommunity.com/sharedfiles/filedetails/?id=2973169158) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;10,&nbsp;2026 |
+| [Ancient urban ruins](https://steamcommunity.com/sharedfiles/filedetails/?id=3316062206) | Provisional: problem found | Quest letters for the joined player's colony do not match on the host. | Dec&nbsp;11,&nbsp;2026 |
+| [Dark Ages : Beasts and Monsters](https://steamcommunity.com/sharedfiles/filedetails/?id=3472275628) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;10,&nbsp;2026 |
+| [Dryads & Gauranlen Trees Reworked](https://steamcommunity.com/sharedfiles/filedetails/?id=3334448055) | Provisional: problem found | The host's and joined player's games drift apart. | Dec&nbsp;10,&nbsp;2026 |
+| [Dubs Mint Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=1446523594) | Provisional: problem found | A menu or tab of this mod does nothing for the joined player. | Dec&nbsp;10,&nbsp;2026 |
+| [EBSG Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3112549163) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Hacking Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3573344880) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;10,&nbsp;2026 |
+| [ReBuild: Doors and Corners](https://steamcommunity.com/sharedfiles/filedetails/?id=3262718980) | Provisional: problem found | Something this mod adds differs after the joined player loads the save. | Dec&nbsp;11,&nbsp;2026 |
+| [Romance On The Rim](https://steamcommunity.com/sharedfiles/filedetails/?id=2654432921) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Unique Melee Weapons](https://steamcommunity.com/sharedfiles/filedetails/?id=3776637622) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;10,&nbsp;2026 |
+| [Ushankas Glittertech Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3522676478) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Utility Columns](https://steamcommunity.com/sharedfiles/filedetails/?id=2013476665) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Animals Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2871933948) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Animals Expanded — Endangered](https://steamcommunity.com/sharedfiles/filedetails/?id=2366589898) | Provisional: problem found | A button of this mod opens its window on the wrong player's screen. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Cooking Expanded - Haute](https://steamcommunity.com/sharedfiles/filedetails/?id=3455694362) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Expanded Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013) | Provisional: problem found | A button of this mod acts on the wrong colony when a joined player uses it. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Factions Expanded - Classical](https://steamcommunity.com/sharedfiles/filedetails/?id=2787850474) | Provisional: problem found | The host and joined player see different buttons. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Factions Expanded - Medieval 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3444347874) | Provisional: problem found | A button of this mod gives a different result for the joined player. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Gravship Expanded - Chapter 1](https://steamcommunity.com/sharedfiles/filedetails/?id=3609835606) | Provisional: problem found | Something this mod adds could not be placed the same way on both games. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Ideology Expanded - Dryads](https://steamcommunity.com/sharedfiles/filedetails/?id=2720631512) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Ideology Expanded - Memes and Structures](https://steamcommunity.com/sharedfiles/filedetails/?id=2636329500) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Landmarks Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3656316229) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Psycasts Expanded - Hemosage](https://steamcommunity.com/sharedfiles/filedetails/?id=2990596478) | Provisional: problem found | A button of this mod gives a different result for the joined player. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Psycasts Expanded - Puppeteer](https://steamcommunity.com/sharedfiles/filedetails/?id=3033779606) | Provisional: problem found | A button of this mod gives a different result for the joined player. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Quests Expanded - Ancients](https://steamcommunity.com/sharedfiles/filedetails/?id=3618306875) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Quests Expanded - Cryptoforge](https://steamcommunity.com/sharedfiles/filedetails/?id=3461526070) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Quests Expanded - The Generator](https://steamcommunity.com/sharedfiles/filedetails/?id=3411401573) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Races Expanded - Sanguophage](https://steamcommunity.com/sharedfiles/filedetails/?id=2963116383) | Provisional: problem found | The host's and joined player's games drift apart. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Vehicles Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3014906877) | Provisional: problem found | A button of this mod gives a different result for the joined player. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Vehicles Expanded - Tier 3](https://steamcommunity.com/sharedfiles/filedetails/?id=3047892432) | Provisional: problem found | Something this mod adds looks different on the joined player's map. | Dec&nbsp;11,&nbsp;2026 |
+| [Vanilla Weapons Expanded - Heavy Weapons](https://steamcommunity.com/sharedfiles/filedetails/?id=2329126791) | Provisional: problem found | A difference between the host and the joined player was found. | Dec&nbsp;10,&nbsp;2026 |
+| [Vanilla Weapons Expanded - Makeshift](https://steamcommunity.com/sharedfiles/filedetails/?id=2419690698) | Provisional: problem found | Weapon effects or sounds differ for the joined player. | Dec&nbsp;10,&nbsp;2026 |
+| [Worksites Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3687071198) | Provisional: problem found | The host and joined player see different information on something this mod adds. | Dec&nbsp;11,&nbsp;2026 |
 
 ## Community-clean
 
