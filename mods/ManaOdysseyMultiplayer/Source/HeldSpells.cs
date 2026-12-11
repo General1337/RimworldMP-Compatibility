@@ -21,7 +21,7 @@ internal static class HeldSpells
         if (native is not { } binding) return;
 
         readAction = Multiplayer.RegisterAction(typeof(HeldSpells), nameof(ReadHeldJob), policy: ActionPolicy.CancelNullArguments);
-        steerAction = Multiplayer.RegisterAction(typeof(HeldSpells), nameof(SteerOnHost), policy: ActionPolicy.CancelNullArguments);
+        steerAction = Multiplayer.RegisterAction(typeof(HeldSpells), nameof(SteerOnHost), version: 2, policy: ActionPolicy.CancelNullArguments);
         if (string.IsNullOrEmpty(readAction) || string.IsNullOrEmpty(steerAction)) return;
 
         harmony.Patch(binding.Begin, prefix: new HarmonyMethod(typeof(HeldSpells), nameof(BeginPlayerAim)));
@@ -78,10 +78,9 @@ internal static class HeldSpells
         Action<LocalTargetInfo> choose = target =>
         {
             if (!target.IsValid || !pawn.Spawned || pawn.Map != map) return;
-            var cell = target.Cell;
-            Multiplayer.RequestAction(steerAction!, 1, new object?[]
+            Multiplayer.RequestAction(steerAction!, 2, new object?[]
             {
-                pawn, map, spell.defName, heldJob, target.Thing?.thingIDNumber ?? 0, cell.x, cell.z,
+                pawn, map, spell.defName, heldJob, target,
             });
         };
         binding.Pick.Invoke(null, new object?[] { context, choose, false });
@@ -93,14 +92,13 @@ internal static class HeldSpells
         return native!.FindRun(pawn, spell) != null ? pawn.CurJob?.loadID ?? 0 : 0;
     }
 
-    private static bool SteerOnHost(Pawn pawn, Map map, string spellName, int heldJob, int targetId, int x, int z)
+    private static bool SteerOnHost(Pawn pawn, Map map, string spellName, int heldJob, LocalTargetInfo aimed)
     {
         if (heldJob <= 0 || pawn.CurJob?.loadID != heldJob || ResolveSpell(pawn, map, spellName) is not { } spell ||
             native is not { } binding || binding.FindRun(pawn, spell) is not { } run)
             return false;
 
-        var cell = new IntVec3(x, 0, z);
-        var target = targetId == 0 && cell.InBounds(map) ? new LocalTargetInfo(cell) : SpellOrders.ResolveThing(map, targetId);
+        var target = SpellOrders.OnMap(aimed, map);
         var context = binding.ContextFor.Invoke(null, new object[] { pawn, spell });
         if (!target.IsValid || binding.CanAim.Invoke(null, new[] { context, (object)target }) is not true) return false;
 

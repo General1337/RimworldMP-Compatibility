@@ -20,7 +20,7 @@ internal static class SummonSpells
     internal static void Install(Assembly assembly, Harmony harmony, Type spellType)
     {
         if (Bindings.From(assembly, spellType) is not { } native) return;
-        CastAction = Multiplayer.RegisterAction(typeof(SummonSpells), nameof(Cast),
+        CastAction = Multiplayer.RegisterAction(typeof(SummonSpells), nameof(Cast), version: 2,
             policy: ActionPolicy.CancelNullArguments);
         AutoAction = Multiplayer.RegisterAction(typeof(SummonSpells), nameof(SetAuto),
             policy: ActionPolicy.CancelNullArguments);
@@ -74,10 +74,9 @@ internal static class SummonSpells
         if (__2.IsValid && __0.Map is { } map && native.Spell.GetValue(__1) is Def spell &&
             CanCommand(native, Multiplayer.LocalPlayer, __instance, __0))
         {
-            var cell = __2.Cell;
-            Multiplayer.RequestAction(CastAction!, 1, new object?[]
+            Multiplayer.RequestAction(CastAction!, 2, new object?[]
             {
-                __0, map, spell.defName, __2.Thing?.thingIDNumber ?? 0, cell.x, cell.z,
+                __0, map, spell.defName, __2,
             });
         }
         return false;
@@ -110,7 +109,7 @@ internal static class SummonSpells
             Multiplayer.RequestAction(AutoAction!, 1, new object?[] { click.Pawn, click.Spell.defName, enabled });
     }
 
-    private static bool Cast(Pawn pawn, Map map, string spellName, int targetId, int x, int z)
+    private static bool Cast(Pawn pawn, Map map, string spellName, LocalTargetInfo aimed)
     {
         if (Native is not { } native || pawn.Map != map ||
             !TryGetEntry(native, pawn, spellName, out var summon, out var entry) ||
@@ -118,8 +117,7 @@ internal static class SummonSpells
             (int)native.NextShot.GetValue(entry)! > Find.TickManager.TicksGame)
             return false;
 
-        var target = targetId == 0 ? new LocalTargetInfo(new IntVec3(x, 0, z))
-            : SpellOrders.ResolveThing(map, targetId);
+        var target = SpellOrders.OnMap(aimed, map);
         if (!target.IsValid || !target.Cell.InBounds(map) ||
             !target.Cell.InHorDistOf(pawn.Position, native.Reach(summon, entry)) ||
             !GenSight.LineOfSight(pawn.Position, target.Cell, map, true) ||

@@ -9,7 +9,7 @@ namespace ManaOdysseyMultiplayer;
 internal static class SpellOrders
 {
     private const string Package = "jellycreative.amanaodyssey";
-    private const int OrderVersion = 2;
+    private const int OrderVersion = 3;
     private const string PatchId = "rimworldmultiplayer.manaodyssey";
     private static readonly HashSet<Guid> SupportedAssemblies = new()
     {
@@ -25,7 +25,10 @@ internal static class SpellOrders
     {
         if (!Multiplayer.Available ||
             !Multiplayer.Supports(nameof(Multiplayer.RegisterAction)) ||
-            !Multiplayer.Supports(nameof(Multiplayer.ControlRefusal)))
+            !Multiplayer.Supports(nameof(Multiplayer.ControlRefusal)) ||
+            // Map targets as action arguments arrive with API 10. On an older host
+            // Rimworld Multiplayer's built-in Mana Odyssey support stays in charge.
+            Multiplayer.HostApiVersion < 10)
             return;
 
         var assembly = LoadedModManager.RunningModsListForReading
@@ -75,21 +78,19 @@ internal static class SpellOrders
 
         if (Multiplayer.CanControl(Multiplayer.LocalPlayer, caster))
         {
-            var start = __1.Cell;
-            var end = __2.IsValid ? __2.Cell : new IntVec3(-1, 0, -1);
-            // The target may be an enemy or a neutral object. Only the caster
-            // is a controlled Thing argument. The host resolves the target ID
-            // on the original map and applies the spell's native aim rules.
+            // The target may be an enemy, a war enemy's pawn or a neutral object.
+            // It travels as a map target; the host checks it is on the caster's
+            // map and applies the spell's native aim rules.
             Multiplayer.RequestAction(ActionId!, OrderVersion, new object?[]
             {
-                caster, map, spell.defName, sourceId, __1.Thing?.thingIDNumber ?? 0, start.x, start.z, end.x, end.z,
+                caster, map, spell.defName, sourceId, __1, __2,
             });
         }
         // Only the host creates the job and its matching native spell request.
         return false;
     }
 
-    private static bool CastSpell(Pawn caster, Map map, string spellName, int sourceId, int targetId, int x, int z, int endX, int endZ)
+    private static bool CastSpell(Pawn caster, Map map, string spellName, int sourceId, LocalTargetInfo aimed, LocalTargetInfo aimedEnd)
     {
         if (Native is not { } native || !Multiplayer.IsHost || !caster.Spawned || caster.Map != map ||
             !Multiplayer.CanControl(Multiplayer.CurrentPlayer, caster) || spellName.Length > 128 || sourceId < 0)
@@ -101,16 +102,15 @@ internal static class SpellOrders
             native.ContextFor.Invoke(null, new object[] { caster, spell }) is not { } context)
             return false;
 
-        var start = new IntVec3(x, 0, z);
-        var end = new IntVec3(endX, 0, endZ);
-        if (aim != "Line" && (endX != -1 || endZ != -1))
+        if (aim != "Line" && aimedEnd.IsValid)
             return false;
 
+        var start = aimed.Cell;
         var target = aim switch
         {
-            "Self" when targetId == caster.thingIDNumber => new LocalTargetInfo(caster),
-            "Thing" when targetId > 0 => ResolveThing(map, targetId),
-            "Point" or "Direction" or "Line" when targetId == 0 && start.InBounds(map) => new LocalTargetInfo(start),
+            "Self" when aimed.Thing == caster => new LocalTargetInfo(caster),
+            "Thing" when aimed.HasThing => OnMap(aimed, map),
+            "Point" or "Direction" or "Line" when !aimed.HasThing && aimed.IsValid && start.InBounds(map) => new LocalTargetInfo(start),
             _ => LocalTargetInfo.Invalid,
         };
         if (!target.IsValid || (aim != "Self" && native.CanAim.Invoke(null, new[] { context, (object)target }) is not true))
@@ -119,7 +119,8 @@ internal static class SpellOrders
         var endTarget = LocalTargetInfo.Invalid;
         if (aim == "Line")
         {
-            if (!end.InBounds(map) ||
+            var end = aimedEnd.Cell;
+            if (aimedEnd.HasThing || !aimedEnd.IsValid || !end.InBounds(map) ||
                 native.LineFits.Invoke(null, new[] { context, (object)start, new LocalTargetInfo(end) }) is not true)
                 return false;
             endTarget = new LocalTargetInfo((IntVec3)native.ClampLine.Invoke(null, new[] { context, (object)start, end })!);
@@ -136,13 +137,12 @@ internal static class SpellOrders
         return true;
     }
 
-    internal static LocalTargetInfo ResolveThing(Map map, int id)
-    {
-        var thing = map.listerThings.AllThings.FirstOrDefault(candidate => candidate.thingIDNumber == id);
-        return thing is { Spawned: true, Destroyed: false } && thing.Map == map
-            ? new LocalTargetInfo(thing)
-            : LocalTargetInfo.Invalid;
-    }
+    // A map target from a player's order: a cell on the map, or a thing that is
+    // still there.
+    internal static LocalTargetInfo OnMap(LocalTargetInfo target, Map map) =>
+        target.HasThing
+            ? target.Thing is { Spawned: true, Destroyed: false } thing && thing.Map == map ? target : LocalTargetInfo.Invalid
+            : target.IsValid && target.Cell.InBounds(map) ? target : LocalTargetInfo.Invalid;
 
     private sealed record Bindings(Type SpellType, Type CoreType, FieldInfo ContextCaster, FieldInfo ContextSpell,
         FieldInfo Cast, FieldInfo Aim, MethodInfo LevelOf, MethodInfo CanCast, MethodInfo ContextFor,
