@@ -1,0 +1,8 @@
+{
+ "mod": "Apex Mechanoids",
+ "workshop": "3792325789",
+ "status": "partial",
+ "covers": "On RimWorld 1.7.5028 and Workshop Multiplayer 0.54, every Apex control this add-on sends to the host passed a host and joined player test across two maps (December 2026). The host checks control and the mod's own rules for command casket Connect, Disconnect, Repair, Shield, Open stasis container, queued (Ctrl) and per-mech (Shift) orders, right-click cancel, End link and Eject mechanitor; Reconnect and stasis-container menus; Gazer auto laser, Ravager auto artillery, Ingestor strip and marked-only toggles; Javelin rocket choice; toxic purifier mode; repair station Insert mech, Cancel and Auto repair; Gazer emplacement Sun ray and Stop; Dynamo mobile mode; Frostivus Pick up all and Pick up some. Another player's command casket offers no ability panel or Eject mechanitor on any game, the host's included, even with dev mode or god mode on; its other buttons are disabled with the reason.",
+ "missing": "Relies on Rimworld Multiplayer's native handling of ordered jobs (Frostivus unload and release, Tinker repair, Siren capture, container Choose mech), mech abilities and verbs, designators (Ingestor corpse marking), Enter casket and storage settings; these were not verified separately. Choose mech does not end the mech's mental state on the host. Save and reload, late joiners and observer seats were not checked. Dev-mode gizmos and the repair station offset and arm editors are not covered; use them on the host. Apex Mechanoids for RimWorld 1.6 is not covered.",
+ "packageId": "rimworldmultiplayer.apexmechanoids"
+}

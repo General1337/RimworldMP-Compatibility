@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Apex Mechanoids - Multiplayer</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.apexmechanoids</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>Rimworld.Multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3825809806</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+    <li><packageId>Mortis.ApexMechanoids</packageId><displayName>Apex Mechanoids</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3792325789</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>Mortis.ApexMechanoids</li><li>rimworld.multiplayer</li></loadAfter>
+  <description>Multiplayer compatibility add-on for Apex Mechanoids. A player's Apex buttons, menus and targeting are sent to the host, which checks control and the mod's own rules: command casket remote abilities, mech auto-fire and Ingestor toggles, Javelin rockets, toxic purifier mode, repair station, Gazer emplacement, Dynamo mobile mode and Frostivus food pickup.</description>
+</ModMetaData>
