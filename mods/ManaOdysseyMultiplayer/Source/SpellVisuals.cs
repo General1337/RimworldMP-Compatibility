@@ -26,6 +26,7 @@ internal static class SpellVisuals
     internal static void Install(Assembly assembly, Harmony harmony)
     {
         if (assembly.ManifestModule.ModuleVersionId != new Guid("7a80e629-2800-41c1-8bc4-8298ee9d06bb")) return;
+        SpellSpeech.Install(assembly, harmony);
         var run = assembly.GetType("ManaOdyssey.SpellRun");
         renderer = assembly.GetType("ManaOdyssey.Vfx.MapComponent_Vfx")!;
         graphic = assembly.GetType("ManaOdyssey.Vfx.VfxDef")!;
