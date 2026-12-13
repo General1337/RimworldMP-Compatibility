@@ -54,6 +54,7 @@ internal static class SpellOrders
         CouncilBribes.Install(assembly, harmony);
         CouncilColonies.Install(assembly, harmony);
         ColonyClocks.Install(assembly, harmony);
+        HediffAuras.Install(assembly, harmony);
         KeepOrders.Install(assembly, harmony);
         StrangerTraining.Install(assembly, harmony);
         ForgedDefinitions.Install(assembly, harmony);
