@@ -10,13 +10,14 @@ using Verse;
 namespace ManaOdysseyMultiplayer;
 
 // SpellRun owns simulation. Only its newly created spell pictures cross the
-// wire. A held spell already has a separate, persistent presentation channel.
+// wire. A held lance has its own persistent presentation channel; a held
+// beam's pulses and a held spell's steps go here (#7246).
 internal static class SpellVisuals
 {
     const string Channel = "mana-odyssey.transient-v1";
     static Type renderer = null!, graphic = null!;
-    static FieldInfo mapField = null!, instances = null!, channel = null!;
-    static PropertyInfo cast = null!;
+    static FieldInfo mapField = null!, instances = null!;
+    static FieldInfo? beamRun;
     static MethodInfo add = null!;
     static readonly ConditionalWeakTable<object, object> sent = new();
     static readonly ConditionalWeakTable<MapComponent, Queue<Picture>> pending = new();
@@ -46,8 +47,6 @@ internal static class SpellVisuals
         graphic = assembly.GetType("ManaOdyssey.Vfx.VfxDef")!;
         if (run == null || renderer == null || graphic == null) return;
         mapField = AccessTools.Field(run, "map");
-        cast = AccessTools.Property(run, "Cast");
-        channel = AccessTools.Field(cast.PropertyType, "channel");
         instances = AccessTools.Field(renderer, "instances");
         add = AccessTools.Method(renderer, "Add");
         if (Multiplayer.RegisterPlayerHandler(Channel, Receive)?.StartsWith("installed|", StringComparison.Ordinal) != true) return;
@@ -68,6 +67,12 @@ internal static class SpellVisuals
         foreach (var method in new[] { "PlayPlaced", "Launch" })
             harmony.Patch(AccessTools.Method(run, method),
                 prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(Begin)),
+                postfix: new HarmonyMethod(typeof(SpellVisuals), nameof(End)));
+        // A held beam plays a new picture of itself every pulse (HeldBeam.Show), outside PlayPlaced and Launch.
+        var beam = assembly.GetType("ManaOdyssey.HeldBeam");
+        beamRun = beam == null ? null : AccessTools.Field(beam, "run");
+        if (beamRun != null && AccessTools.DeclaredMethod(beam, "Show") is { } show)
+            harmony.Patch(show, prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(BeginBeam)),
                 postfix: new HarmonyMethod(typeof(SpellVisuals), nameof(End)));
     }
 
@@ -105,10 +110,22 @@ internal static class SpellVisuals
         if (!Multiplayer.InSession || !Multiplayer.IsHost) return;
         try
         {
-            if (mapField.GetValue(__instance) is Map map && cast.GetValue(__instance) is { } settings &&
-                channel.GetValue(settings) is 0f && map.GetComponent(renderer) is { } component &&
+            if (mapField.GetValue(__instance) is Map map && map.GetComponent(renderer) is { } component &&
                 instances.GetValue(component) is IList items)
                 __state = new(map, items, items.Count, Prepared(__instance));
+        }
+        catch (Exception e) { Warn(e); }
+    }
+
+    static void BeginBeam(object __instance, out Batch? __state)
+    {
+        __state = null;
+        if (!Multiplayer.InSession || !Multiplayer.IsHost) return;
+        try
+        {
+            if (beamRun?.GetValue(__instance) is { } run && mapField.GetValue(run) is Map map &&
+                map.GetComponent(renderer) is { } component && instances.GetValue(component) is IList items)
+                __state = new(map, items, items.Count, null);
         }
         catch (Exception e) { Warn(e); }
     }
