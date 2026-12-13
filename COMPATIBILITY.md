@@ -1,14 +1,14 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,674 mods. Updated December 13, 2026.
+2,686 mods. Updated December 13, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 15 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 121 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 134 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 5 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
-| [Community-clean](#community-clean) | 2,531 | Ran cleanly in repeated community multiplayer sessions. |
+| [Community-clean](#community-clean) | 2,530 | Ran cleanly in repeated community multiplayer sessions. |
 
 ## Works in testing
 
@@ -45,11 +45,17 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [&#91;RH2&#93; Faction: V.O.I.D.](https://steamcommunity.com/sharedfiles/filedetails/?id=2883208829) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Faction contact, conquest and raids are not tested. |
 | [A RimWorld of Magic (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3823345404) | Partial | Nov&nbsp;16,&nbsp;2026 | — | None known. Not every spell or class is tested. |
 | [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) | Partial | Nov&nbsp;18,&nbsp;2026 | — | None known. Shift-drag and the other tools are not tested with separate colonies. |
+| [Android Tiers Biotech Port &#91;IsoRim support&#93;](https://steamcommunity.com/sharedfiles/filedetails/?id=3827372716) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Animal Genetics (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2830943477) | Partial | Nov&nbsp;13,&nbsp;2026 | — | None known. Other windows and settings are not tested. |
 | [As above, So below II](https://steamcommunity.com/sharedfiles/filedetails/?id=3776015553) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Only the stair view and selected level are tested. |
+| [Cash Register](https://steamcommunity.com/sharedfiles/filedetails/?id=2506046833) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [Dub's Paint Shop](https://steamcommunity.com/sharedfiles/filedetails/?id=1579516669) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Painting actions are not tested yet. |
+| [Dubs Rimatomics](https://steamcommunity.com/sharedfiles/filedetails/?id=1127530465) | Partial | Dec&nbsp;12,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [Follow Cam](https://steamcommunity.com/sharedfiles/filedetails/?id=3724388977) | Partial | Nov&nbsp;16,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Fortified Features Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3498575851) | Partial | Dec&nbsp;10,&nbsp;2026 | — | A tested action did not work yet. |
+| [Gunplay](https://steamcommunity.com/sharedfiles/filedetails/?id=2034896549) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Hegemony - Faction Territories and Vassalage 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3825320105) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Vassals, diplomacy, wars, economy and caravans are not tested. |
+| [Hospitality: Storefront](https://steamcommunity.com/sharedfiles/filedetails/?id=2952321484) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [Loading Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=3535481557) | Partial | Dec&nbsp;3,&nbsp;2026 | — | Joined players see Rimworld Multiplayer's own join screen instead of this mod's progress bar. |
 | [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | Dec&nbsp;6,&nbsp;2026 | 1.0.4 | Turning Magic Council on or off in Mod options only changes your own game. The host's setting decides it for everyone. |
 | [ModularWeapons 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3497834944) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -59,11 +65,18 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Ratkin clothes维多利亚的港湾](https://steamcommunity.com/sharedfiles/filedetails/?id=3414843012) | Partial | Nov&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Ratkin Knights+](https://steamcommunity.com/sharedfiles/filedetails/?id=3394862242) | Partial | Nov&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Raven Race - Embers in Shadow](https://steamcommunity.com/sharedfiles/filedetails/?id=3781005562) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Only one drawing fix is tested. |
+| [RimDark 40k - Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3267464767) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Rules of Engagement](https://steamcommunity.com/sharedfiles/filedetails/?id=3809985752) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Show Hair Under Stuff](https://steamcommunity.com/sharedfiles/filedetails/?id=3255379190) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Tech Advancing](https://steamcommunity.com/sharedfiles/filedetails/?id=735268789) | Partial | Nov&nbsp;19,&nbsp;2026 | — | None known. Research by a joined player's pawns and separate colonies are not tested. |
 | [Vanilla Fishing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942) | Partial | Dec&nbsp;3,&nbsp;2026 | — | New catches can go to the wrong colony. Install the [Vanilla Fishing add-on](mods/VanillaFishingMultiplayer) to fix it. |
+| [Vanilla Furniture Expanded - Art](https://steamcommunity.com/sharedfiles/filedetails/?id=1968134023) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
+| [Vanilla Furniture Expanded - Props and Decor](https://steamcommunity.com/sharedfiles/filedetails/?id=2102143149) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
+| [Vanilla Furniture Expanded - Security](https://steamcommunity.com/sharedfiles/filedetails/?id=1845154007) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [Vanilla Hair Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1888705256) | Partial | Dec&nbsp;3,&nbsp;2026 | — | The barber window works for joined players only with the [Vanilla Hair add-on](mods/VanillaHairMultiplayer). |
 | [Vanilla Ideology Expanded - Memes and Structures](https://steamcommunity.com/sharedfiles/filedetails/?id=2636329500) | Partial | Dec&nbsp;3,&nbsp;2026 | — | Reloading a save removes the uninstall mark from an ancient postbox while it stays in the work queue. The host and a joined player also see different information on something this mod adds. Found by the automatic test and not yet confirmed. |
+| [Vanilla Races Expanded - Saurid](https://steamcommunity.com/sharedfiles/filedetails/?id=2880990495) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
+| [Vanilla Trading Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2785616901) | Partial | Dec&nbsp;6,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [Vanilla Weapons Expanded - Laser](https://steamcommunity.com/sharedfiles/filedetails/?id=1989352844) | Partial | Dec&nbsp;3,&nbsp;2026 | — | Reloading a save made while a laser beam is firing can cause a drawing error. Install the [Laser Beam Save Fix](mods/LaserBeamSaveFix) to fix it. |
 | [&#91;DN&#93; Custom Mote Maker](https://steamcommunity.com/sharedfiles/filedetails/?id=2608665616) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [&#91;Ling&#93; Move Steam Geyser](https://steamcommunity.com/sharedfiles/filedetails/?id=1547361568) | Partial | Dec&nbsp;5,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -796,7 +809,6 @@ These mods ran cleanly in a repeated test-lab environment session and still awai
 - [Carbonite Casket](https://steamcommunity.com/sharedfiles/filedetails/?id=3601154862)
 - [Cargo Holds](https://steamcommunity.com/sharedfiles/filedetails/?id=3536708812)
 - [Cargo waste container](https://steamcommunity.com/sharedfiles/filedetails/?id=2888532939)
-- [Cash Register](https://steamcommunity.com/sharedfiles/filedetails/?id=2506046833)
 - [Cash Register Retexture](https://steamcommunity.com/sharedfiles/filedetails/?id=2957271002)
 - [Castle Walls Reborn](https://steamcommunity.com/sharedfiles/filedetails/?id=3256542892)
 - [Cat Hiss](https://steamcommunity.com/sharedfiles/filedetails/?id=3523843973)
