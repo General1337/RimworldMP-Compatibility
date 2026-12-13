@@ -29,6 +29,13 @@ internal static class SpellVisuals
     static readonly object marker = new();
     static bool warned;
     static FieldInfo frameState = null!, age = null!, start = null!, rate = null!, lead = null!;
+    static Type? caster;
+    static FieldInfo? prepared;
+    static MethodInfo? forget;
+    // An adopted circle that was already past its intro keeps humming: its
+    // clock runs this many seconds ahead of the host's, and the host's
+    // release is moved by the same amount.
+    static readonly ConditionalWeakTable<object, StrongBox<double>> ahead = new();
 
     internal static void Install(Assembly assembly, Harmony harmony)
     {
@@ -51,6 +58,9 @@ internal static class SpellVisuals
         start = AccessTools.Field(effect, "startTick");
         rate = AccessTools.Field(effect, "rate");
         lead = AccessTools.Field(effect, "lead");
+        caster = assembly.GetType("ManaOdyssey.CompManaCast");
+        prepared = caster == null ? null : AccessTools.Field(caster, "prepared");
+        forget = caster == null ? null : AccessTools.Method(caster, "Forget");
         harmony.Patch(draw, prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(PauseFrame)),
             finalizer: new HarmonyMethod(typeof(SpellVisuals), nameof(RestoreFrame)));
         harmony.Patch(AccessTools.DeclaredMethod(renderer, "MapComponentUpdate"),
@@ -209,14 +219,16 @@ internal static class SpellVisuals
             {
                 if (!handles.TryGetValue(component, out var byId) || !byId.Remove(p.Loop, out var old)) return;
                 if (p.Release is double at)
-                    AccessTools.Method(old.GetType(), "ReleaseAt").Invoke(old, new object[] { at });
+                    AccessTools.Method(old.GetType(), "ReleaseAt").Invoke(old, new object[] {
+                        Read<object?>(old, "instance") is { } ended && ahead.TryGetValue(ended, out var shift) ? at + shift.Value : at });
                 else AccessTools.Method(old.GetType(), "Stop").Invoke(old, null);
                 return;
             }
             if (p.Loop != 0 && handles.GetOrCreateValue(component).ContainsKey(p.Loop)) return;
             if (GenDefDatabase.GetDefSilentFail(graphic, p.Def, false) is not Def def) return;
             // Add takes the final level-adjusted scale. Play would scale it twice.
-            var handle = add.Invoke(component, new object[] { def, new Vector3(p.X, 0, p.Z),
+            var adopted = Adopt(map, p);
+            var handle = adopted ?? add.Invoke(component, new object[] { def, new Vector3(p.X, 0, p.Z),
                 p.Rotation, p.Scale, new Vector3(p.TravelX, 0, p.TravelZ), p.Seconds, p.Seed,
                 p.Level, new Vector3(p.BendX, 0, p.BendZ) })!;
             if (Read<object?>(handle, "instance") is not { } item) return;
@@ -224,9 +236,20 @@ internal static class SpellVisuals
             // Restore the clock at birth, not at delivery. The native renderer
             // computes age, including catch-up, on the following map update.
             sent.Add(item, marker);
+            double was = adopted != null ? Read<double>(Read<object>(item, "state"), "age") : 0;
             start.SetValue(item, p.Tick);
             rate.SetValue(item, p.Rate);
             lead.SetValue(item, p.Lead);
+            if (adopted != null)
+            {
+                double loopStart = Convert.ToDouble(Read<object>(AccessTools.Property(graphic, "Comp").GetValue(def)!, "loopStart"));
+                double host = (Find.TickManager.TicksGame - p.Tick) / 60d * p.Rate + p.Lead;
+                if (was >= loopStart && host < loopStart)
+                {
+                    lead.SetValue(item, p.Lead + loopStart - host);
+                    ahead.Add(item, new StrongBox<double>(loopStart - host));
+                }
+            }
             void Apply(string method, params object[] args) => AccessTools.Method(handle.GetType(), method).Invoke(handle, args);
             if (p.Release is double release) Apply("ReleaseAt", release);
             if (p.Quiet) Apply("Quiet");
@@ -238,6 +261,34 @@ internal static class SpellVisuals
             }
         }
         catch (Exception e) { Warn(e); }
+    }
+
+    // The joined caster aimed this spell on their own game, so its circle
+    // (CompManaCast.prepared) is already up and humming there. The host's
+    // game lets PlayPlaced take its own caster's circle instead of drawing a
+    // second one. Do the same with the host's committed copy, or the joined
+    // caster sees two circles and hears the charge twice (debt #7189).
+    static object? Adopt(Map map, Picture p)
+    {
+        if (caster == null || prepared == null || forget == null) return null;
+        object? best = null, owner = null;
+        float nearest = float.MaxValue;
+        foreach (var pawn in map.mapPawns.AllPawnsSpawned)
+        {
+            if (pawn.AllComps.FirstOrDefault(caster.IsInstanceOfType) is not { } comp) continue;
+            var circle = prepared.GetValue(comp)!;
+            if (!(bool)AccessTools.Property(circle.GetType(), "Alive").GetValue(circle)! ||
+                Read<object?>(circle, "instance") is not { } item || Read<Def>(item, "def").defName != p.Def) continue;
+            float dx = pawn.DrawPos.x - p.X, dz = pawn.DrawPos.z - p.Z, d = dx * dx + dz * dz;
+            if (d < nearest) { nearest = d; best = circle; owner = comp; }
+        }
+        if (best == null) return null;
+        forget.Invoke(owner, null);
+        void Apply(string method, params object[] args) => AccessTools.Method(best.GetType(), method).Invoke(best, args);
+        Apply("RunWhilePaused", false);
+        Apply("SetPosition", new Vector3(p.X, 0, p.Z));
+        Apply("SetRotation", p.Rotation);
+        return best;
     }
 
     static void Warn(Exception e)
