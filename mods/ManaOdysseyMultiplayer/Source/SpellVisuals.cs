@@ -1,0 +1,129 @@
+using System.Collections;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+using HarmonyLib;
+using RimworldMultiplayer.Api;
+using UnityEngine;
+using Verse;
+
+namespace ManaOdysseyMultiplayer;
+
+// SpellRun owns simulation. Only its newly created, finite pictures cross the
+// wire. A held spell already has a separate, persistent presentation channel.
+internal static class SpellVisuals
+{
+    const string Channel = "mana-odyssey.transient-v1";
+    static Type renderer = null!, graphic = null!;
+    static FieldInfo mapField = null!, instances = null!, channel = null!;
+    static PropertyInfo cast = null!;
+    static MethodInfo add = null!;
+    static readonly ConditionalWeakTable<object, object> sent = new();
+    static readonly object marker = new();
+    static bool warned;
+
+    internal static void Install(Assembly assembly, Harmony harmony)
+    {
+        if (assembly.ManifestModule.ModuleVersionId != new Guid("7a80e629-2800-41c1-8bc4-8298ee9d06bb")) return;
+        var run = assembly.GetType("ManaOdyssey.SpellRun");
+        renderer = assembly.GetType("ManaOdyssey.Vfx.MapComponent_Vfx")!;
+        graphic = assembly.GetType("ManaOdyssey.Vfx.VfxDef")!;
+        if (run == null || renderer == null || graphic == null) return;
+        mapField = AccessTools.Field(run, "map");
+        cast = AccessTools.Property(run, "Cast");
+        channel = AccessTools.Field(cast.PropertyType, "channel");
+        instances = AccessTools.Field(renderer, "instances");
+        add = AccessTools.Method(renderer, "Add");
+        if (Multiplayer.RegisterPlayerHandler(Channel, Receive)?.StartsWith("installed|", StringComparison.Ordinal) != true) return;
+        foreach (var method in new[] { "PlayPlaced", "Launch" })
+            harmony.Patch(AccessTools.Method(run, method),
+                prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(Begin)),
+                postfix: new HarmonyMethod(typeof(SpellVisuals), nameof(End)));
+    }
+
+    sealed record Batch(Map Map, IList Items, int Start);
+    sealed record Picture(int Map, string Def, float X, float Z, float Rotation, float Scale,
+        float TravelX, float TravelZ, float Seconds, uint Seed, int Level, float BendX, float BendZ,
+        double? Release, int Anchor, float OffsetX, float OffsetZ, bool Quiet, bool Stand);
+
+    static void Begin(object __instance, out Batch? __state)
+    {
+        __state = null;
+        if (!Multiplayer.InSession || !Multiplayer.IsHost) return;
+        try
+        {
+            if (mapField.GetValue(__instance) is Map map && cast.GetValue(__instance) is { } settings &&
+                channel.GetValue(settings) is 0f && map.GetComponent(renderer) is { } component &&
+                instances.GetValue(component) is IList items)
+                __state = new(map, items, items.Count);
+        }
+        catch (Exception e) { Warn(e); }
+    }
+
+    static T Read<T>(object instance, string name) =>
+        (T)AccessTools.Field(instance.GetType(), name).GetValue(instance)!;
+
+    static void End(Batch? __state)
+    {
+        if (__state is not { } batch) return;
+        try
+        {
+            for (int i = batch.Start; i < batch.Items.Count; i++)
+            {
+                var item = batch.Items[i]!;
+                if (sent.TryGetValue(item, out _) || Read<bool>(item, "dead")) continue;
+                var def = Read<Def>(item, "def");
+                var comp = AccessTools.Property(graphic, "Comp").GetValue(def)!;
+                var s = Read<object>(item, "state");
+                bool loops = Read<bool>(comp, "hasLoop");
+                double end = Read<double>(s, "release");
+                if (loops && !double.IsFinite(end)) continue;
+                var pos = Read<Vector3>(item, "pos");
+                var offset = Read<Vector3>(item, "offset");
+                float Number(string field) => (float)Read<double>(s, field);
+                var picture = new Picture(batch.Map.uniqueID, def.defName, pos.x, pos.z,
+                    Number("rot"), Number("scale"), Number("travelX"), Number("travelY"),
+                    Number("travelTime"), Read<uint>(s, "seed"), Read<int>(s, "level"),
+                    Number("bendX"), Number("bendY"), loops ? end : null,
+                    Read<Thing?>(item, "attachedTo")?.thingIDNumber ?? -1, offset.x, offset.z,
+                    Read<bool>(item, "quiet"), Read<bool>(item, "standing"));
+                sent.Add(item, marker);
+                Multiplayer.SendToAll(Channel, JsonSerializer.Serialize(picture));
+            }
+        }
+        catch (Exception e) { Warn(e); }
+    }
+
+    static void Receive(string json)
+    {
+        if (!Multiplayer.InSession || Multiplayer.IsHost || Current.Game == null) return;
+        try
+        {
+            if (JsonSerializer.Deserialize<Picture>(json) is not { } p ||
+                Find.Maps.FirstOrDefault(m => m.uniqueID == p.Map) is not { } map ||
+                map.GetComponent(renderer) is not { } component ||
+                GenDefDatabase.GetDefSilentFail(graphic, p.Def, false) is not Def def) return;
+            // Add takes the final level-adjusted scale. Play would scale it twice.
+            var handle = add.Invoke(component, new object[] { def, new Vector3(p.X, 0, p.Z),
+                p.Rotation, p.Scale, new Vector3(p.TravelX, 0, p.TravelZ), p.Seconds, p.Seed,
+                p.Level, new Vector3(p.BendX, 0, p.BendZ) })!;
+            void Apply(string method, params object[] args) => AccessTools.Method(handle.GetType(), method).Invoke(handle, args);
+            if (p.Release is double release) Apply("ReleaseAt", release);
+            if (p.Quiet) Apply("Quiet");
+            if (p.Stand) Apply("Stand", p.Rotation);
+            if (p.Anchor >= 0 && map.listerThings.AllThings.FirstOrDefault(t => t.thingIDNumber == p.Anchor) is { } anchor)
+            {
+                Apply("Follow", anchor);
+                Apply("SetOffset", new Vector3(p.OffsetX, 0, p.OffsetZ));
+            }
+        }
+        catch (Exception e) { Warn(e); }
+    }
+
+    static void Warn(Exception e)
+    {
+        if (warned) return;
+        warned = true;
+        Log.Warning("[Mana Odyssey Multiplayer] Spell visual unavailable: " + e.Message);
+    }
+}

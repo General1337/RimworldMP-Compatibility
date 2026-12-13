@@ -48,6 +48,7 @@ internal static class SpellOrders
         harmony.Patch(Native.Order,
             prefix: new HarmonyMethod(typeof(SpellOrders), nameof(SendPlayerOrder)));
         HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim);
+        SpellVisuals.Install(assembly, harmony);
         ForgeDeletion.Install(assembly, harmony);
         SummonSpells.Install(assembly, harmony, Native.SpellType);
         CouncilBribes.Install(assembly, harmony);
