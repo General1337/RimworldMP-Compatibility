@@ -9,7 +9,7 @@ using Verse;
 
 namespace ManaOdysseyMultiplayer;
 
-// SpellRun owns simulation. Only its newly created, finite pictures cross the
+// SpellRun owns simulation. Only its newly created spell pictures cross the
 // wire. A held spell already has a separate, persistent presentation channel.
 internal static class SpellVisuals
 {
@@ -20,6 +20,12 @@ internal static class SpellVisuals
     static MethodInfo add = null!;
     static readonly ConditionalWeakTable<object, object> sent = new();
     static readonly ConditionalWeakTable<MapComponent, Queue<Picture>> pending = new();
+    // A ground mark can wait for a later spell step. Its release time
+    // does not exist yet when Add runs. Keep the native instance until
+    // the host actually releases it, keyed by map and host effect id.
+    sealed record Waiting(Picture Picture, object Item);
+    static readonly ConditionalWeakTable<MapComponent, List<Waiting>> waiting = new();
+    static readonly ConditionalWeakTable<MapComponent, Dictionary<int, object>> handles = new();
     static readonly object marker = new();
     static bool warned;
     static FieldInfo frameState = null!, age = null!, start = null!, rate = null!, lead = null!;
@@ -58,7 +64,7 @@ internal static class SpellVisuals
     sealed record Batch(Map Map, IList Items, int Start);
     sealed record Picture(int Map, int Tick, double Rate, double Lead, string Def, float X, float Z, float Rotation, float Scale,
         float TravelX, float TravelZ, float Seconds, uint Seed, int Level, float BendX, float BendZ,
-        double? Release, int Anchor, float OffsetX, float OffsetZ, bool Quiet, bool Stand);
+        double? Release, int Anchor, float OffsetX, float OffsetZ, bool Quiet, bool Stand, int Loop, bool Finish = false);
 
     // Native smoothing can freeze one machine up to a frame ahead of
     // another. Sample just the draw at the shared tick when paused. Leave
@@ -114,7 +120,7 @@ internal static class SpellVisuals
                 var s = Read<object>(item, "state");
                 bool loops = Read<bool>(comp, "hasLoop");
                 double end = Read<double>(s, "release");
-                if (loops && !double.IsFinite(end)) continue;
+                bool waits = loops && !double.IsFinite(end);
                 var pos = Read<Vector3>(item, "pos");
                 var offset = Read<Vector3>(item, "offset");
                 float Number(string field) => (float)Read<double>(s, field);
@@ -122,9 +128,11 @@ internal static class SpellVisuals
                     Read<double>(item, "rate"), Read<double>(item, "lead"), def.defName, pos.x, pos.z,
                     Number("rot"), Number("scale"), Number("travelX"), Number("travelY"),
                     Number("travelTime"), Read<uint>(s, "seed"), Read<int>(s, "level"),
-                    Number("bendX"), Number("bendY"), loops ? end : null,
+                    Number("bendX"), Number("bendY"), loops && !waits ? end : null,
                     Read<Thing?>(item, "attachedTo")?.thingIDNumber ?? -1, offset.x, offset.z,
-                    Read<bool>(item, "quiet"), Read<bool>(item, "standing"));
+                    Read<bool>(item, "quiet"), Read<bool>(item, "standing"), waits ? Read<int>(item, "id") : 0);
+                if (waits)
+                    waiting.GetOrCreateValue(batch.Map.GetComponent(renderer)).Add(new(picture, item));
                 sent.Add(item, marker);
                 Multiplayer.SendToAll(Channel, JsonSerializer.Serialize(picture));
             }
@@ -142,7 +150,7 @@ internal static class SpellVisuals
                 map.GetComponent(renderer) is not { } component) return;
             // The order and the clock can arrive on different frames.
             // Never advance an effect before the shared simulation reaches it.
-            if (p.Tick > Find.TickManager.TicksGame)
+            if (p.Tick > Find.TickManager.TicksGame || pending.TryGetValue(component, out _))
                 pending.GetOrCreateValue(component).Enqueue(p);
             else Draw(map, component, p);
         }
@@ -150,6 +158,33 @@ internal static class SpellVisuals
     }
 
     static void Flush(MapComponent __instance)
+    {
+        try
+        {
+            if (waiting.TryGetValue(__instance, out var list))
+            {
+                for (int i = list.Count - 1; i >= 0; i--)
+                {
+                    var entry = list[i];
+                    double release = Read<double>(Read<object>(entry.Item, "state"), "release");
+                    bool stopped = Read<bool>(entry.Item, "dead") || Read<bool>(entry.Item, "over")
+                        || Read<float>(entry.Item, "fadeRate") > 0;
+                    if (!stopped && !double.IsFinite(release)) continue;
+                    list.RemoveAt(i);
+                    if (Multiplayer.InSession && Multiplayer.IsHost)
+                        Multiplayer.SendToAll(Channel, JsonSerializer.Serialize(entry.Picture with
+                        {
+                            Finish = true, Tick = Find.TickManager.TicksGame, Release = stopped ? null : release
+                        }));
+                }
+                if (list.Count == 0) waiting.Remove(__instance);
+            }
+            FlushPending(__instance);
+        }
+        catch (Exception e) { Warn(e); }
+    }
+
+    static void FlushPending(MapComponent __instance)
     {
         if (!pending.TryGetValue(__instance, out var queue)) return;
         while (queue.Count > 0 && queue.Peek().Tick <= Find.TickManager.TicksGame)
@@ -161,12 +196,22 @@ internal static class SpellVisuals
     {
         try
         {
+            if (p.Finish)
+            {
+                if (!handles.TryGetValue(component, out var byId) || !byId.Remove(p.Loop, out var old)) return;
+                if (p.Release is double at)
+                    AccessTools.Method(old.GetType(), "ReleaseAt").Invoke(old, new object[] { at });
+                else AccessTools.Method(old.GetType(), "Stop").Invoke(old, null);
+                return;
+            }
+            if (p.Loop != 0 && handles.GetOrCreateValue(component).ContainsKey(p.Loop)) return;
             if (GenDefDatabase.GetDefSilentFail(graphic, p.Def, false) is not Def def) return;
             // Add takes the final level-adjusted scale. Play would scale it twice.
             var handle = add.Invoke(component, new object[] { def, new Vector3(p.X, 0, p.Z),
                 p.Rotation, p.Scale, new Vector3(p.TravelX, 0, p.TravelZ), p.Seconds, p.Seed,
                 p.Level, new Vector3(p.BendX, 0, p.BendZ) })!;
             if (Read<object?>(handle, "instance") is not { } item) return;
+            if (p.Loop != 0) handles.GetOrCreateValue(component)[p.Loop] = handle;
             // Restore the clock at birth, not at delivery. The native renderer
             // computes age, including catch-up, on the following map update.
             sent.Add(item, marker);
