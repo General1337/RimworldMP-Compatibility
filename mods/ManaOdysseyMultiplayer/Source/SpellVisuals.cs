@@ -61,7 +61,7 @@ internal static class SpellVisuals
                 postfix: new HarmonyMethod(typeof(SpellVisuals), nameof(End)));
     }
 
-    sealed record Batch(Map Map, IList Items, int Start);
+    sealed record Batch(Map Map, IList Items, int Start, object? Prepared);
     sealed record Picture(int Map, int Tick, double Rate, double Lead, string Def, float X, float Z, float Rotation, float Scale,
         float TravelX, float TravelZ, float Seconds, uint Seed, int Level, float BendX, float BendZ,
         double? Release, int Anchor, float OffsetX, float OffsetZ, bool Quiet, bool Stand, int Loop, bool Finish = false);
@@ -98,7 +98,7 @@ internal static class SpellVisuals
             if (mapField.GetValue(__instance) is Map map && cast.GetValue(__instance) is { } settings &&
                 channel.GetValue(settings) is 0f && map.GetComponent(renderer) is { } component &&
                 instances.GetValue(component) is IList items)
-                __state = new(map, items, items.Count);
+                __state = new(map, items, items.Count, Prepared(__instance));
         }
         catch (Exception e) { Warn(e); }
     }
@@ -106,38 +106,47 @@ internal static class SpellVisuals
     static T Read<T>(object instance, string name) =>
         (T)AccessTools.Field(instance.GetType(), name).GetValue(instance)!;
 
-    static void End(Batch? __state)
+    static object? Prepared(object run) => Read<object?>(Read<object>(run, "prepared"), "instance");
+
+    static void End(object __instance, Batch? __state)
     {
         if (__state is not { } batch) return;
         try
         {
+            // Aiming is private. PlayPlaced adopts a live preview by
+            // clearing run.prepared rather than calling Add again. Publish
+            // only after adoption, with the committed location and pace.
+            if (batch.Prepared is { } adopted && Prepared(__instance) == null)
+                Publish(batch, adopted);
             for (int i = batch.Start; i < batch.Items.Count; i++)
-            {
-                var item = batch.Items[i]!;
-                if (sent.TryGetValue(item, out _) || Read<bool>(item, "dead")) continue;
-                var def = Read<Def>(item, "def");
-                var comp = AccessTools.Property(graphic, "Comp").GetValue(def)!;
-                var s = Read<object>(item, "state");
-                bool loops = Read<bool>(comp, "hasLoop");
-                double end = Read<double>(s, "release");
-                bool waits = loops && !double.IsFinite(end);
-                var pos = Read<Vector3>(item, "pos");
-                var offset = Read<Vector3>(item, "offset");
-                float Number(string field) => (float)Read<double>(s, field);
-                var picture = new Picture(batch.Map.uniqueID, Read<int>(item, "startTick"),
-                    Read<double>(item, "rate"), Read<double>(item, "lead"), def.defName, pos.x, pos.z,
-                    Number("rot"), Number("scale"), Number("travelX"), Number("travelY"),
-                    Number("travelTime"), Read<uint>(s, "seed"), Read<int>(s, "level"),
-                    Number("bendX"), Number("bendY"), loops && !waits ? end : null,
-                    Read<Thing?>(item, "attachedTo")?.thingIDNumber ?? -1, offset.x, offset.z,
-                    Read<bool>(item, "quiet"), Read<bool>(item, "standing"), waits ? Read<int>(item, "id") : 0);
-                if (waits)
-                    waiting.GetOrCreateValue(batch.Map.GetComponent(renderer)).Add(new(picture, item));
-                sent.Add(item, marker);
-                Multiplayer.SendToAll(Channel, JsonSerializer.Serialize(picture));
-            }
+                Publish(batch, batch.Items[i]!);
         }
         catch (Exception e) { Warn(e); }
+    }
+
+    static void Publish(Batch batch, object item)
+    {
+        if (sent.TryGetValue(item, out _) || Read<bool>(item, "dead")) return;
+        var def = Read<Def>(item, "def");
+        var comp = AccessTools.Property(graphic, "Comp").GetValue(def)!;
+        var s = Read<object>(item, "state");
+        bool loops = Read<bool>(comp, "hasLoop");
+        double end = Read<double>(s, "release");
+        bool waits = loops && !double.IsFinite(end);
+        var pos = Read<Vector3>(item, "pos");
+        var offset = Read<Vector3>(item, "offset");
+        float Number(string field) => (float)Read<double>(s, field);
+        var picture = new Picture(batch.Map.uniqueID, Read<int>(item, "startTick"),
+            Read<double>(item, "rate"), Read<double>(item, "lead"), def.defName, pos.x, pos.z,
+            Number("rot"), Number("scale"), Number("travelX"), Number("travelY"),
+            Number("travelTime"), Read<uint>(s, "seed"), Read<int>(s, "level"),
+            Number("bendX"), Number("bendY"), loops && !waits ? end : null,
+            Read<Thing?>(item, "attachedTo")?.thingIDNumber ?? -1, offset.x, offset.z,
+            Read<bool>(item, "quiet"), Read<bool>(item, "standing"), waits ? Read<int>(item, "id") : 0);
+        if (waits)
+            waiting.GetOrCreateValue(batch.Map.GetComponent(renderer)).Add(new(picture, item));
+        sent.Add(item, marker);
+        Multiplayer.SendToAll(Channel, JsonSerializer.Serialize(picture));
     }
 
     static void Receive(string json)
