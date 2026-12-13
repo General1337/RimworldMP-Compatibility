@@ -124,6 +124,7 @@ internal static class PlayerSide
         }
         // The player's own: Perspective Shift draws it and its camera follows it.
         Place(Ps.Current, false);
+        IsoStairs.FollowOwnFloor(Ps.PawnOf(Ps.Current));
         foreach (var a in others.Values) Place(a, true);
         if (Ps.ShownControls && !Settings.Get.seenControls) { Settings.Get.seenControls = true; Settings.Get.Write(); }
     }
@@ -229,6 +230,19 @@ internal static class PlayerSide
         if (consume) ev.Use();
         __result = consume;
         return false;
+    }
+    // A mod on a player's game (the IsoRim first-person bridge) calls
+    // Perspective Shift's own inhabit or return directly: the host is asked
+    // too, as for its buttons, and its table then confirms or undoes it.
+    internal static void AskHostToInhabit(Pawn pawn)
+    {
+        if (!HostSide.IsPlayerGame || HostSide.Internal || pawn == null || HostSide.InhabitAction == null) return;
+        Multiplayer.RequestAction(HostSide.InhabitAction, 1, new object?[] { pawn.thingIDNumber });
+    }
+    internal static void AskHostToRelease()
+    {
+        if (!HostSide.IsPlayerGame || HostSide.Internal || Ps.Current == null || HostSide.ReleaseAction == null) return;
+        Multiplayer.RequestAction(HostSide.ReleaseAction, 1, Array.Empty<object?>());
     }
     internal static bool KeyPrefix(object __instance, int which)
     {

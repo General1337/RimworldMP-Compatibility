@@ -88,7 +88,7 @@ Turn on RimWorld's developer mode and press Ctrl+Backslash to open the modder he
 
 #### 1. Your own mod: the API library
 
-Reference the SDK under `src/RimworldMultiplayer.Api` and ship its built `RimworldMultiplayer.Api.v9.dll` in your mod's `Assemblies` folder. The SDK still uses the `RimworldMultiplayer.Api` namespace. Call it from your mod's constructor or a `[StaticConstructorOnStartup]` class:
+Reference the SDK under `src/RimworldMultiplayer.Api` and ship its built `RimworldMultiplayer.Api.v10.dll` in your mod's `Assemblies` folder. The SDK still uses the `RimworldMultiplayer.Api` namespace. Call it from your mod's constructor or a `[StaticConstructorOnStartup]` class:
 
 ```csharp
 using RimworldMultiplayer.Api;

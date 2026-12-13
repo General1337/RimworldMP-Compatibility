@@ -29,7 +29,7 @@ internal static class HostSide
     static readonly HashSet<int> draftedWhileAway = new();
     static double loadedUntil;
     static readonly Dictionary<(int, string), (int Second, int Count)> rate = new();
-    internal static string? ClickAction, KeyAction;
+    internal static string? ClickAction, KeyAction, InhabitAction, ReleaseAction;
     internal static int ClicksArrived; internal static string LastClick = "";
     // Development counters (read with a reflection probe).
     const double Grace = 60, LoadedGrace = 120;
@@ -220,6 +220,22 @@ internal static class HostSide
                 }
                 finally { r.Event = null; }
             });
+    }
+    // Inhabit or return asked by a player's game when a mod there calls
+    // Perspective Shift's own SetAvatar or ClearAvatar directly (the IsoRim
+    // first-person bridge does), with the same checks as its buttons.
+    internal static void ActInhabit(int pawnId)
+    {
+        int slot = Multiplayer.CurrentPlayer;
+        if (!Active || slot == Multiplayer.LocalPlayer) return;
+        if (PlayerSide.FindPawn(pawnId) is { } pawn) Inhabit(slot, pawn, true);
+        else Tell(slot, "PSMP_CannotInhabit".Translate());
+    }
+    internal static void ActRelease()
+    {
+        int slot = Multiplayer.CurrentPlayer;
+        if (!Active || slot == Multiplayer.LocalPlayer) return;
+        Release(slot, null);
     }
     internal static void ActKey(int which)
     {
