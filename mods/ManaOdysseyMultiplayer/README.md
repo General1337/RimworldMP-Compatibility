@@ -4,9 +4,11 @@ This add-on routes learned and forged spells through the host. The host checks c
 
 When you click a steerable spell while it is active, the add-on opens the original targeting picker on your game. Guests on the map can see Sun Lance and Cloud Titan follow the cast. The controlling player can use Mana Odyssey's Stop command. The host checks that the same cast is still running before moving or ending it.
 
-It binds the MANA ODYSSEY 1.0.3 and 1.0.4 Workshop assemblies. It requires RimWorld 1.7 with Royalty, Harmony and a Rimworld Multiplayer build that provides host actions, the player control query and snapshot apply callbacks. The guest effects and Stop command also use host fields, local components, local fields, player messages and local command callbacks. Install the add-on on the host and every guest after both mods.
+It binds the MANA ODYSSEY 1.0.3, 1.0.4 and 1.0.5 Workshop assemblies. On 1.0.5 it also sends the Council trade caravan to the colony it belongs to. It requires RimWorld 1.7 with Royalty, Harmony and a Rimworld Multiplayer build that provides host actions, the player control query and snapshot apply callbacks. The guest effects and Stop command also use host fields, local components, local fields, player messages and local command callbacks. Install the add-on on the host and every guest after both mods.
 
 From the repository root, build with `dotnet build mods/ManaOdysseyMultiplayer/Source -c Release`.
+
+On MANA ODYSSEY 1.0.5, RimWorld 1.7.5028 rev893 and a Rimworld Multiplayer 0.54 development build, the host and a guest each cast targeted spells, forged and inscribed their own Spellforge spell and cast it. Both games kept the same mana, Council warrant, mana core stage and spellbooks. The Council letter, Grimoire, Magic Tree, Shadow Keep and Spellforge windows opened only for the player who opened them. The new Council trade caravan and the new Love and Sound magic are not tested yet.
 
 On MANA ODYSSEY 1.0.4, RimWorld 1.7.5028 rev893 and a Rimworld Multiplayer 0.54 development build, the host and a guest used Spell Parry on themselves, aimed Mending Water at an existing pawn, and drew both endpoints of Wind Wall. Fireball and Flame Lance also passed. The host and guest each inscribed a native Spellforge recipe, kept the same spell and point balance when the save reopened, and cast the restored spell. Each author also hid, showed and deleted their spell in the native book. Delete refunded the original mage once and removed the generated spell definition on the host and both guests.
 
