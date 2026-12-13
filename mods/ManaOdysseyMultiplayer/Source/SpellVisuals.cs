@@ -22,6 +22,7 @@ internal static class SpellVisuals
     static readonly ConditionalWeakTable<MapComponent, Queue<Picture>> pending = new();
     static readonly object marker = new();
     static bool warned;
+    static FieldInfo frameState = null!, age = null!, start = null!, rate = null!, lead = null!;
 
     internal static void Install(Assembly assembly, Harmony harmony)
     {
@@ -37,6 +38,15 @@ internal static class SpellVisuals
         instances = AccessTools.Field(renderer, "instances");
         add = AccessTools.Method(renderer, "Add");
         if (Multiplayer.RegisterPlayerHandler(Channel, Receive)?.StartsWith("installed|", StringComparison.Ordinal) != true) return;
+        var draw = AccessTools.DeclaredMethod(renderer, "Draw");
+        var effect = draw.GetParameters()[0].ParameterType;
+        frameState = AccessTools.Field(effect, "state");
+        age = AccessTools.Field(frameState.FieldType, "age");
+        start = AccessTools.Field(effect, "startTick");
+        rate = AccessTools.Field(effect, "rate");
+        lead = AccessTools.Field(effect, "lead");
+        harmony.Patch(draw, prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(PauseFrame)),
+            finalizer: new HarmonyMethod(typeof(SpellVisuals), nameof(RestoreFrame)));
         harmony.Patch(AccessTools.DeclaredMethod(renderer, "MapComponentUpdate"),
             prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(Flush)));
         foreach (var method in new[] { "PlayPlaced", "Launch" })
@@ -49,6 +59,29 @@ internal static class SpellVisuals
     sealed record Picture(int Map, int Tick, double Rate, double Lead, string Def, float X, float Z, float Rotation, float Scale,
         float TravelX, float TravelZ, float Seconds, uint Seed, int Level, float BendX, float BendZ,
         double? Release, int Anchor, float OffsetX, float OffsetZ, bool Quiet, bool Stand);
+
+    // Native smoothing can freeze one machine up to a frame ahead of
+    // another. Sample just the draw at the shared tick when paused. Leave
+    // advancement, sounds, expiry and the spell's own clock untouched.
+    static void PauseFrame(object __0, out double? __state)
+    {
+        __state = null;
+        if (!Find.TickManager.Paused || !sent.TryGetValue(__0, out _)) return;
+        int elapsed = Find.TickManager.TicksGame - (int)start.GetValue(__0)!;
+        if (elapsed < 0) return;
+        var state = frameState.GetValue(__0)!;
+        __state = (double)age.GetValue(state)!;
+        age.SetValue(state, elapsed / 60d * (double)rate.GetValue(__0)! + (double)lead.GetValue(__0)!);
+        frameState.SetValue(__0, state);
+    }
+
+    static void RestoreFrame(object __0, double? __state)
+    {
+        if (__state is not double original) return;
+        var state = frameState.GetValue(__0)!;
+        age.SetValue(state, original);
+        frameState.SetValue(__0, state);
+    }
 
     static void Begin(object __instance, out Batch? __state)
     {
@@ -136,10 +169,10 @@ internal static class SpellVisuals
             if (Read<object?>(handle, "instance") is not { } item) return;
             // Restore the clock at birth, not at delivery. The native renderer
             // computes age, including catch-up, on the following map update.
-            var type = item.GetType();
-            AccessTools.Field(type, "startTick").SetValue(item, p.Tick);
-            AccessTools.Field(type, "rate").SetValue(item, p.Rate);
-            AccessTools.Field(type, "lead").SetValue(item, p.Lead);
+            sent.Add(item, marker);
+            start.SetValue(item, p.Tick);
+            rate.SetValue(item, p.Rate);
+            lead.SetValue(item, p.Lead);
             void Apply(string method, params object[] args) => AccessTools.Method(handle.GetType(), method).Invoke(handle, args);
             if (p.Release is double release) Apply("ReleaseAt", release);
             if (p.Quiet) Apply("Quiet");
