@@ -19,6 +19,7 @@ internal static class SpellVisuals
     static PropertyInfo cast = null!;
     static MethodInfo add = null!;
     static readonly ConditionalWeakTable<object, object> sent = new();
+    static readonly ConditionalWeakTable<MapComponent, Queue<Picture>> pending = new();
     static readonly object marker = new();
     static bool warned;
 
@@ -35,6 +36,8 @@ internal static class SpellVisuals
         instances = AccessTools.Field(renderer, "instances");
         add = AccessTools.Method(renderer, "Add");
         if (Multiplayer.RegisterPlayerHandler(Channel, Receive)?.StartsWith("installed|", StringComparison.Ordinal) != true) return;
+        harmony.Patch(AccessTools.DeclaredMethod(renderer, "MapComponentUpdate"),
+            prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(Flush)));
         foreach (var method in new[] { "PlayPlaced", "Launch" })
             harmony.Patch(AccessTools.Method(run, method),
                 prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(Begin)),
@@ -42,7 +45,7 @@ internal static class SpellVisuals
     }
 
     sealed record Batch(Map Map, IList Items, int Start);
-    sealed record Picture(int Map, string Def, float X, float Z, float Rotation, float Scale,
+    sealed record Picture(int Map, int Tick, double Rate, double Lead, string Def, float X, float Z, float Rotation, float Scale,
         float TravelX, float TravelZ, float Seconds, uint Seed, int Level, float BendX, float BendZ,
         double? Release, int Anchor, float OffsetX, float OffsetZ, bool Quiet, bool Stand);
 
@@ -81,7 +84,8 @@ internal static class SpellVisuals
                 var pos = Read<Vector3>(item, "pos");
                 var offset = Read<Vector3>(item, "offset");
                 float Number(string field) => (float)Read<double>(s, field);
-                var picture = new Picture(batch.Map.uniqueID, def.defName, pos.x, pos.z,
+                var picture = new Picture(batch.Map.uniqueID, Read<int>(item, "startTick"),
+                    Read<double>(item, "rate"), Read<double>(item, "lead"), def.defName, pos.x, pos.z,
                     Number("rot"), Number("scale"), Number("travelX"), Number("travelY"),
                     Number("travelTime"), Read<uint>(s, "seed"), Read<int>(s, "level"),
                     Number("bendX"), Number("bendY"), loops ? end : null,
@@ -101,12 +105,40 @@ internal static class SpellVisuals
         {
             if (JsonSerializer.Deserialize<Picture>(json) is not { } p ||
                 Find.Maps.FirstOrDefault(m => m.uniqueID == p.Map) is not { } map ||
-                map.GetComponent(renderer) is not { } component ||
-                GenDefDatabase.GetDefSilentFail(graphic, p.Def, false) is not Def def) return;
+                map.GetComponent(renderer) is not { } component) return;
+            // The order and the clock can arrive on different frames.
+            // Never advance an effect before the shared simulation reaches it.
+            if (p.Tick > Find.TickManager.TicksGame)
+                pending.GetOrCreateValue(component).Enqueue(p);
+            else Draw(map, component, p);
+        }
+        catch (Exception e) { Warn(e); }
+    }
+
+    static void Flush(MapComponent __instance)
+    {
+        if (!pending.TryGetValue(__instance, out var queue)) return;
+        while (queue.Count > 0 && queue.Peek().Tick <= Find.TickManager.TicksGame)
+            Draw(__instance.map, __instance, queue.Dequeue());
+        if (queue.Count == 0) pending.Remove(__instance);
+    }
+
+    static void Draw(Map map, MapComponent component, Picture p)
+    {
+        try
+        {
+            if (GenDefDatabase.GetDefSilentFail(graphic, p.Def, false) is not Def def) return;
             // Add takes the final level-adjusted scale. Play would scale it twice.
             var handle = add.Invoke(component, new object[] { def, new Vector3(p.X, 0, p.Z),
                 p.Rotation, p.Scale, new Vector3(p.TravelX, 0, p.TravelZ), p.Seconds, p.Seed,
                 p.Level, new Vector3(p.BendX, 0, p.BendZ) })!;
+            if (Read<object?>(handle, "instance") is not { } item) return;
+            // Restore the clock at birth, not at delivery. The native renderer
+            // computes age, including catch-up, on the following map update.
+            var type = item.GetType();
+            AccessTools.Field(type, "startTick").SetValue(item, p.Tick);
+            AccessTools.Field(type, "rate").SetValue(item, p.Rate);
+            AccessTools.Field(type, "lead").SetValue(item, p.Lead);
             void Apply(string method, params object[] args) => AccessTools.Method(handle.GetType(), method).Invoke(handle, args);
             if (p.Release is double release) Apply("ReleaseAt", release);
             if (p.Quiet) Apply("Quiet");
