@@ -15,7 +15,18 @@ internal static class SpellOrders
     {
         new("aba3c2e4-bbf7-42d9-9516-79d2a61c2266"), // 1.0.3
         new("7a80e629-2800-41c1-8bc4-8298ee9d06bb"), // 1.0.4
+        new("782b25e7-0948-485d-9c50-727f0e8e2f6e"), // 1.0.5
     };
+
+    // The releases from 1.0.4 on keep the visuals and Council state these parts replay.
+    private static readonly HashSet<Guid> SameVisualsAndCouncil = new()
+    {
+        new("7a80e629-2800-41c1-8bc4-8298ee9d06bb"), // 1.0.4
+        new("782b25e7-0948-485d-9c50-727f0e8e2f6e"), // 1.0.5
+    };
+
+    internal static bool DrawsSameVisuals(Assembly assembly) =>
+        SameVisualsAndCouncil.Contains(assembly.ManifestModule.ModuleVersionId);
     private static readonly Bindings? Native;
     private static readonly string? ActionId;
     [ThreadStatic]
@@ -47,17 +58,30 @@ internal static class SpellOrders
         var harmony = new Harmony(PatchId);
         harmony.Patch(Native.Order,
             prefix: new HarmonyMethod(typeof(SpellOrders), nameof(SendPlayerOrder)));
-        HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim);
-        SpellVisuals.Install(assembly, harmony);
-        ForgeDeletion.Install(assembly, harmony);
-        SummonSpells.Install(assembly, harmony, Native.SpellType);
-        CouncilBribes.Install(assembly, harmony);
-        CouncilColonies.Install(assembly, harmony);
-        ColonyClocks.Install(assembly, harmony);
-        HediffAuras.Install(assembly, harmony);
-        KeepOrders.Install(assembly, harmony);
-        StrangerTraining.Install(assembly, harmony);
-        ForgedDefinitions.Install(assembly, harmony);
+        var parts = new List<string>();
+        // Counts this add-on's own prefixes, postfixes, transpilers and finalizers: two parts can hook one Mana method.
+        int Hooks() => harmony.GetPatchedMethods().Sum(method => Harmony.GetPatchInfo(method) is not { } info ? 0 :
+            info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers).Concat(info.Finalizers).Count(patch => patch.owner == harmony.Id));
+        void Start(string name, Action install)
+        {
+            int before = Hooks();
+            install();
+            parts.Add(name + " " + (Hooks() - before));
+        }
+        Start("held", () => HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim));
+        Start("visuals", () => SpellVisuals.Install(assembly, harmony));
+        Start("forge", () => ForgeDeletion.Install(assembly, harmony));
+        Start("summons", () => SummonSpells.Install(assembly, harmony, Native.SpellType));
+        Start("bribes", () => CouncilBribes.Install(assembly, harmony));
+        Start("council", () => CouncilColonies.Install(assembly, harmony));
+        Start("clocks", () => ColonyClocks.Install(assembly, harmony));
+        Start("auras", () => HediffAuras.Install(assembly, harmony));
+        Start("orders", () => KeepOrders.Install(assembly, harmony));
+        Start("training", () => StrangerTraining.Install(assembly, harmony));
+        Start("definitions", () => ForgedDefinitions.Install(assembly, harmony));
+        // One line naming each part and how many game methods it hooked: a part with 0 did not start.
+        Log.Message("[Mana Odyssey Multiplayer] started on " + assembly.GetName().Version + " (" +
+            assembly.ManifestModule.ModuleVersionId + "): " + string.Join(", ", parts));
 
         // Tell Rimworld Multiplayer that this add-on handles Mana Odyssey itself, so
         // its built-in fallback for Mana Odyssey casts, stranger training and forged
