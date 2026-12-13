@@ -59,11 +59,14 @@ internal static class SpellOrders
         harmony.Patch(Native.Order,
             prefix: new HarmonyMethod(typeof(SpellOrders), nameof(SendPlayerOrder)));
         var parts = new List<string>();
+        // Counts this add-on's own prefixes, postfixes, transpilers and finalizers: two parts can hook one Mana method.
+        int Hooks() => harmony.GetPatchedMethods().Sum(method => Harmony.GetPatchInfo(method) is not { } info ? 0 :
+            info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers).Concat(info.Finalizers).Count(patch => patch.owner == harmony.Id));
         void Start(string name, Action install)
         {
-            int before = harmony.GetPatchedMethods().Count();
+            int before = Hooks();
             install();
-            parts.Add(name + " " + (harmony.GetPatchedMethods().Count() - before));
+            parts.Add(name + " " + (Hooks() - before));
         }
         Start("held", () => HeldSpells.Install(assembly, harmony, Native.SpellType, Native.ContextFor, Native.CanAim));
         Start("visuals", () => SpellVisuals.Install(assembly, harmony));
