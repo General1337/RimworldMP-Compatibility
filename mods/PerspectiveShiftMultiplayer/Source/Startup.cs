@@ -71,6 +71,8 @@ internal static class Startup
         Multiplayer.RegisterPlayerHandler("psmp.pose", PlayerSide.OnPose);
         HostSide.ClickAction = Multiplayer.RegisterAction(typeof(HostSide), nameof(HostSide.ActClick));
         HostSide.KeyAction = Multiplayer.RegisterAction(typeof(HostSide), nameof(HostSide.ActKey));
+        HostSide.InhabitAction = Multiplayer.RegisterAction(typeof(HostSide), nameof(HostSide.ActInhabit));
+        HostSide.ReleaseAction = Multiplayer.RegisterAction(typeof(HostSide), nameof(HostSide.ActRelease));
         Choices.Register();
         Fishing.Register();
         Storage.Register();
@@ -122,6 +124,7 @@ internal static class Startup
         Choices.Patch(harmony);
         Fishing.Patch(harmony);
         Storage.Patch(harmony);
+        IsoStairs.Patch(harmony);
         // A player's right-click menu, rebuilt and chosen on the host, with that
         // player's colonist in Perspective Shift's avatar slot.
         harmony.Patch(AccessTools.Method(typeof(FloatMenuMakerMap), nameof(FloatMenuMakerMap.GetOptions)),
@@ -139,8 +142,8 @@ internal static class Startup
     }
 
     // ---- entry points ----
-    static bool SetAvatar(Pawn pawn, bool showMessage) => HostSide.SetAvatarPrefix(pawn, showMessage);
-    static bool ClearAvatar() => PlayerSide.Clearing || HostSide.ClearAvatarPrefix();
+    static bool SetAvatar(Pawn pawn, bool showMessage) { PlayerSide.AskHostToInhabit(pawn); return HostSide.SetAvatarPrefix(pawn, showMessage); }
+    static bool ClearAvatar() { if (PlayerSide.Clearing) return true; PlayerSide.AskHostToRelease(); return HostSide.ClearAvatarPrefix(); }
     static bool RevokeControl(Pawn pawn, DamageInfo? dinfo, Hediff hediff) => HostSide.RevokeControlPrefix(pawn, dinfo, hediff);
     static bool NoCameraLockForPlayers() => !HostSide.Active || Remote.Current == null && Multiplayer.CurrentPlayer == Multiplayer.LocalPlayer;
     // A player's game changes no colonist: the host does.
