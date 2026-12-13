@@ -39,7 +39,7 @@ internal static class SpellVisuals
 
     internal static void Install(Assembly assembly, Harmony harmony)
     {
-        if (assembly.ManifestModule.ModuleVersionId != new Guid("7a80e629-2800-41c1-8bc4-8298ee9d06bb")) return;
+        if (!SpellOrders.DrawsSameVisuals(assembly)) return;
         SpellSpeech.Install(assembly, harmony);
         var run = assembly.GetType("ManaOdyssey.SpellRun");
         renderer = assembly.GetType("ManaOdyssey.Vfx.MapComponent_Vfx")!;
@@ -60,7 +60,7 @@ internal static class SpellVisuals
         lead = AccessTools.Field(effect, "lead");
         caster = assembly.GetType("ManaOdyssey.CompManaCast");
         prepared = caster == null ? null : AccessTools.Field(caster, "prepared");
-        forget = caster == null ? null : AccessTools.Method(caster, "Forget");
+        forget = caster == null ? null : AccessTools.Method(caster, "Forget", Type.EmptyTypes);
         harmony.Patch(draw, prefix: new HarmonyMethod(typeof(SpellVisuals), nameof(PauseFrame)),
             finalizer: new HarmonyMethod(typeof(SpellVisuals), nameof(RestoreFrame)));
         harmony.Patch(AccessTools.DeclaredMethod(renderer, "MapComponentUpdate"),

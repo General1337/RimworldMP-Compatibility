@@ -35,9 +35,8 @@ internal static class CouncilColonies
 
     internal static void Install(Assembly assembly, Harmony harmony)
     {
-        // Only the 1.0.4 release has the Council state layout replayed by this add-on.
-        if (!CouncilBribes.Installed ||
-            assembly.ManifestModule.ModuleVersionId != new Guid("7a80e629-2800-41c1-8bc4-8298ee9d06bb")) return;
+        // Only the 1.0.4 and later releases have the Council state layout replayed by this add-on.
+        if (!CouncilBribes.Installed || !SpellOrders.DrawsSameVisuals(assembly)) return;
         var type = assembly.GetType("ManaOdyssey.Council.GameComponent_Notoriety")!;
         var events = assembly.GetType("ManaOdyssey.Council.CouncilEvents")!;
         var council = assembly.GetType("ManaOdyssey.Council.GameComponent_MagicCouncil")!;
@@ -77,6 +76,21 @@ internal static class CouncilColonies
         harmony.Patch(AccessTools.DeclaredMethod(type, "Demand"), postfix: Patch(nameof(IdentifyDemand)));
         harmony.Patch(AccessTools.DeclaredMethod(type, "Changed"),
             transpiler: Patch(nameof(ScopeFactionAndPawns)));
+
+        // 1.0.5: the Council's trade caravan comes to each colony in good standing.
+        if (AccessTools.DeclaredMethod(type, "TickCaravan") is { } caravanTick)
+        {
+            foreach (var method in new[] { caravanTick, AccessTools.DeclaredMethod(type, "AtCaravan"),
+                AccessTools.DeclaredPropertyGetter(type, "GoodStanding") })
+                if (method != null) harmony.Patch(method, transpiler: Patch(nameof(ScopeFactionAndPawns)));
+            if (AccessTools.DeclaredMethod(type, "Hurt") is { } hurt)
+                harmony.Patch(hurt, prefix: Patch(nameof(ForStriker)),
+                    transpiler: Patch(nameof(ScopeFactionAndPawns)), finalizer: Patch(nameof(Restore)));
+            if (assembly.GetType("ManaOdyssey.Council.CouncilCaravan") is { } trade &&
+                AccessTools.DeclaredMethod(trade, "Send") is { } sendTrade)
+                harmony.Patch(sendTrade, prefix: Patch(nameof(ForCouncilEvent)),
+                    finalizer: Patch(nameof(RestoreEventColony)));
+        }
 
         foreach (var method in new[] { "Send", "Assault" })
             harmony.Patch(AccessTools.DeclaredMethod(events, method), prefix: Patch(nameof(ForCouncilEvent)),
@@ -221,6 +235,7 @@ internal static class CouncilColonies
 
     private static bool ForPawn(Pawn? __0, out Scope? __state) => ForActor(__0, out __state);
     private static bool ForKiller(DamageInfo? __1, out Scope? __state) => ForActor(__1?.Instigator, out __state);
+    private static bool ForStriker(DamageInfo __1, out Scope? __state) => ForActor(__1.Instigator, out __state);
 
     private static bool ForActor(Thing? actor, out Scope? state)
     {
