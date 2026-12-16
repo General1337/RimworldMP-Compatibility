@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Rimatomics - Multiplayer Fixes</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.rimatomics.drawfix</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>Dubwise.Rimatomics</packageId><displayName>Dubs Rimatomics</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=1127530465</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>rimworld.multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3825809806</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>rimworld.multiplayer</li><li>dubwise.rimatomics</li></loadAfter>
+  <description>Multiplayer fixes for Dubs Rimatomics. The client ReactorControl draw path rebuilds its local slot caches (fuelGrid and slotmats) from CoreLink.FuelCells, skips slot updates without a matching SlotStatus entry and contains a null-reference in DrawAt. The SlotBreakdown fuel-slot tooltip no longer logs an unresolved {5} symbol on languages whose translation has an extra placeholder. No gameplay state is synchronized.</description>
+</ModMetaData>
