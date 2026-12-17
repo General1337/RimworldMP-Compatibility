@@ -10,7 +10,7 @@ public sealed class AllowedAreas : GamePack<AreaState>
         Services.Compat.HostOnlyMethod(ns + "Watcher", "AllowedAreaChangeNormalMode");
         Services.Compat.HostOnlyMethod(ns + "Utility", "AllowedAreaChangeDangerModeForSingleColonist");
         Services.Compat.HostOnlyMethod(ns + "Utility", "AllowedAreaChangeDangerModeForSingleGuest");
-        // MP 0.57 cannot encode the MainButtonWorker instance for SyncMethod.
-        Services.Compat.HostOnlyMethod(ns + "AAAA_MainButtonWorker", "Activate");
+        // The speaker button: a joined player's press runs on the host, for the map that player is viewing.
+        Services.Compat.SyncMethod(ns + "AAAA_MainButtonWorker", "Activate");
     }
 }

@@ -20,6 +20,7 @@ License: MIT (see LICENSE).
 | `examples/ExampleCompat` | The smallest working mod: one button that syncs. |
 | `mods/` | Compatibility add-ons for other mods. |
 | `packs/LayerViews` | Keeps the As Above, So Below II stair view and selected level on the game of the player using it. |
+| `packs/AAAA` | Lets every player use the emergency speaker of AAAA (Allowed Area Automatic Adapter). The speaker needs a Rimworld Multiplayer version newer than 0.58. |
 
 For the layer-view pack, copy `packs/LayerViews` to the host's
 `RimworldMultiplayerPacks` folder inside RimWorld's save-data directory. Every
