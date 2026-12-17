@@ -10,5 +10,5 @@
     <li><packageId>rimworld.multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3825809806</steamWorkshopUrl></li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li><li>rimworld.multiplayer</li><li>dubwise.rimatomics</li></loadAfter>
-  <description>Multiplayer fixes for Dubs Rimatomics. The client ReactorControl draw path rebuilds its local slot caches (fuelGrid and slotmats) from CoreLink.FuelCells, skips slot updates without a matching SlotStatus entry and contains a null-reference in DrawAt. The SlotBreakdown fuel-slot tooltip no longer logs an unresolved {5} symbol on languages whose translation has an extra placeholder. No gameplay state is synchronized.</description>
+  <description>Removes the error logged each time a fuel slot is hovered in the Dubs Rimatomics reactor console in Spanish, French, Polish, Russian and Chinese.</description>
 </ModMetaData>
