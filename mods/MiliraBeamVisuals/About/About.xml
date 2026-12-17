@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Milira Beam Visuals</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.milirabeamvisuals</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Ends leftover laser beam visuals when their projectile is removed on a multiplayer guest, so beams no longer hang drawn between the shooter and the bullet's last position.</description>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>rimworld.multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3825809806</steamWorkshopUrl></li>
+    <li><packageId>Ancot.AncotLibrary</packageId><displayName>Ancot Library</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2988801276</steamWorkshopUrl></li>
+    <li><packageId>Ariandel.AriandelLibrary</packageId><displayName>Ariandel Library</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3665997350</steamWorkshopUrl></li>
+    <li><packageId>Ariandel.MiliraImperium</packageId><displayName>Milira Faction: Milira Imperium</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3588393755</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>rimworld.multiplayer</li>
+    <li>Ancot.AncotLibrary</li>
+    <li>Ariandel.AriandelLibrary</li>
+    <li>Ariandel.MiliraImperium</li>
+  </loadAfter>
+</ModMetaData>
