@@ -1,0 +1,8 @@
+{
+ "mod": "Dubs Rimatomics",
+ "workshop": "1127530465",
+ "status": "partial",
+ "covers": "The fuel slot tooltip in the reactor console no longer logs an unresolved {5} symbol in languages whose translation has an extra placeholder. The add-on's author tested it with a host and a joined player on Rimworld Multiplayer 0.57, in Chinese. The other languages were checked in the translation files only.",
+ "missing": "The other languages are not tested in a game, and neither is 0.58. Reactor actions and autothrottle are not covered. Rimworld Multiplayer 0.58 and later draws the reactor control lights for joined players without this add-on.",
+ "packageId": "rimworldmultiplayer.rimatomics.drawfix"
+}

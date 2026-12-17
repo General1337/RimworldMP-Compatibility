@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Rimatomics - Multiplayer Fixes</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.rimatomics.drawfix</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>Dubwise.Rimatomics</packageId><displayName>Dubs Rimatomics</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=1127530465</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+    <li><packageId>rimworld.multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3825809806</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>rimworld.multiplayer</li><li>dubwise.rimatomics</li></loadAfter>
+  <description>Removes the error logged each time a fuel slot is hovered in the Dubs Rimatomics reactor console in Spanish, French, Polish, Russian and Chinese.</description>
+</ModMetaData>
