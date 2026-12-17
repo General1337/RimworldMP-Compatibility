@@ -1,0 +1,8 @@
+{
+  "id": "zrexoc.aaaa",
+  "name": "AAAA - Automatic areas and emergency speaker",
+  "version": "1",
+  "apiVersion": 1,
+  "targets": ["seekiworksmod.no17"],
+  "capabilities": []
+}
