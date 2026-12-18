@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Wolfein Race - Multiplayer</name>
+  <author>ZreXoc</author>
+  <packageId>zrexoc.wolfeinmultiplayer</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>MelonDove.WolfeinRace</packageId><displayName>Wolfein Race</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3473140562</steamWorkshopUrl></li>
+    <li><packageId>Rimworld.Multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3825809806</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>MelonDove.WolfeinRace</li><li>Rimworld.Multiplayer</li></loadAfter>
+  <description>Removes Wolfein charge minigun laser pulses when their fade finishes so guests do not keep seeing old shots. Install on the host and all guests.</description>
+</ModMetaData>

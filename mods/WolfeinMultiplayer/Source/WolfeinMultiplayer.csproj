@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>WolfeinMultiplayer</AssemblyName>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

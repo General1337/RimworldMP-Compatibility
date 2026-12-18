@@ -1,0 +1,7 @@
+{
+  "mod": "Wolfein Race",
+  "workshop": "3473140562",
+  "status": "experiment",
+  "covers": "Laser pulse lifetime for charge, twin-charge and mech heavy charge miniguns. Local checks cover flight and expiry after the Ancot override.",
+  "missing": "Host and guest combat, rejoin and save/reload still need in-game verification. Other Wolfein effects are outside scope."
+}
