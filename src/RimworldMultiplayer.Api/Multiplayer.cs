@@ -58,7 +58,7 @@ namespace RimworldMultiplayer.Api
     public static class Multiplayer
     {
         /// <summary>The API version this library was built for.</summary>
-        public const int ApiVersion = 10;
+        public const int ApiVersion = 11;
 
         /// <summary>Whether the loaded host API actually has a public member.
         /// Works with older API versions, including early builds of API 5.</summary>
@@ -650,6 +650,41 @@ namespace RimworldMultiplayer.Api
             if (owner == null) throw new ArgumentNullException(nameof(owner));
             return Has(5) ? Call("RegisterCompatibilityFor", owner, packageId) as string : null;
         }
+
+        /// <summary>
+        /// API 11. A choice each colony makes once for itself, such as which side of a war it is
+        /// on. With separate colonies, every colony's own player is asked once the colony has its
+        /// first colonists on a map. Give <paramref name="open"/> to show your own window on that
+        /// player's game: it is handed the function to call with the chosen option index. Without
+        /// it a plain menu headed <paramref name="title"/> lists <paramref name="options"/>. The answer is saved per colony
+        /// and reaches every player's game; <paramref name="chosen"/> then runs on the host with
+        /// (colony faction, option index) while that colony is the game's player faction, so
+        /// <c>Faction.OfPlayer</c> is that colony. Nothing is asked without separate colonies.
+        /// Call it once at startup. Returns "installed|applied", "refused|reason", or null in
+        /// single player or with an older host.
+        /// </summary>
+        public static string? RegisterColonyStartChoice(Type owner, string id, string title, string[] options, Action<object, int> chosen, Action<Action<int>>? open = null)
+        {
+            if (owner == null) throw new ArgumentNullException(nameof(owner));
+            if (chosen == null) throw new ArgumentNullException(nameof(chosen));
+            return Available && Has(11) && Supports(nameof(RegisterColonyStartChoice))
+                ? Call(nameof(RegisterColonyStartChoice), owner, id, title, options, chosen, open) as string : null;
+        }
+
+        /// <summary>
+        /// API 11. The option index this colony faction chose for your start choice, or -1: not
+        /// chosen yet, not a player colony, no separate colonies, or an older host. Works on the
+        /// host and on players' games. Use it wherever your mod reads its one-per-world value.
+        /// </summary>
+        public static int ColonyStartChoice(string id, object faction) =>
+            Available && Has(11) && Supports(nameof(ColonyStartChoice)) && Call(nameof(ColonyStartChoice), id, faction) is int option ? option : -1;
+
+        /// <summary>
+        /// API 11. This game's colony answers your start choice, from your own window. The host
+        /// applies it for the colony of the player who sent it. False when it could not be sent.
+        /// </summary>
+        public static bool AnswerColonyStartChoice(string id, int option) =>
+            Available && Has(11) && Supports(nameof(AnswerColonyStartChoice)) && Call(nameof(AnswerColonyStartChoice), id, option) is bool sent && sent;
 
         /// <summary>
         /// Every declaration made so far and whether it works, one "kind|mod|member|status|reason"
