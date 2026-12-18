@@ -33,7 +33,7 @@ pack and sends its declarations to the other games.
 ### 1. Make your mod compatible
 
 - **Your own mod:** add `src/RimworldMultiplayer.Api` to your project and ship
-  the generated `RimworldMultiplayer.Api.v10.dll` with your mod.
+  the generated `RimworldMultiplayer.Api.v11.dll` with your mod.
 - **Someone else's mod:** copy `examples/ExampleCompat` to `mods/<ModName>Multiplayer` and build a
   small add-on that targets that mod by name. Its author doesn't need to change anything.
 - **Not sure what to declare:** turn on developer mode and press Ctrl+Backslash to open the
