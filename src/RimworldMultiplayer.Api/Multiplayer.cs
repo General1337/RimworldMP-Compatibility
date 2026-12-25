@@ -656,7 +656,7 @@ namespace RimworldMultiplayer.Api
         /// on. With separate colonies, every colony's own player is asked once the colony has its
         /// first colonists on a map. Give <paramref name="open"/> to show your own window on that
         /// player's game: it is handed the function to call with the chosen option index. Without
-        /// it a plain menu headed <paramref name="title"/> lists <paramref name="options"/>. The answer is saved per colony
+        /// it a window headed <paramref name="title"/> lists <paramref name="options"/> until one is picked. The answer is saved per colony
         /// and reaches every player's game; <paramref name="chosen"/> then runs on the host with
         /// (colony faction, option index) while that colony is the game's player faction, so
         /// <c>Faction.OfPlayer</c> is that colony. Nothing is asked without separate colonies.
