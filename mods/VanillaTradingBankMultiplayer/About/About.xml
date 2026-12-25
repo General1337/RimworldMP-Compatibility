@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vanilla Trading Expanded - Multiplayer</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.vanillatradingbank</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>Rimworld.Multiplayer</packageId><displayName>Rimworld Multiplayer</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3825809806</steamWorkshopUrl></li>
+    <li><packageId>vanillaexpanded.vanillatradingexpanded</packageId><displayName>Vanilla Trading Expanded</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2785616901</steamWorkshopUrl></li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter><li>vanillaexpanded.vanillatradingexpanded</li><li>brrainz.harmony</li><li>rimworld.multiplayer</li></loadAfter>
+  <description>Multiplayer compatibility add-on for Vanilla Trading Expanded. Joined players can open the bank, and deposits use only the silver of the colony that makes them.</description>
+</ModMetaData>
