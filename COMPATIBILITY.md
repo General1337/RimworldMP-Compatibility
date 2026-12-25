@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,753 mods. Updated December 24, 2026.
+2,754 mods. Updated December 24, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 13 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 217 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 218 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 6 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,515 | Ran cleanly in repeated community multiplayer sessions. |
@@ -69,6 +69,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Choose Your Medicine](https://steamcommunity.com/sharedfiles/filedetails/?id=2937201140) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Combat Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=3822862833) | Partial | Dec&nbsp;24,&nbsp;2026 | 17.0.0.0 | None known. Not fully tested yet. |
 | [Common Sense](https://steamcommunity.com/sharedfiles/filedetails/?id=1561769193) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Cosmic Lottery](https://steamcommunity.com/sharedfiles/filedetails/?id=3842030167) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Customize Weapon](https://steamcommunity.com/sharedfiles/filedetails/?id=3550585103) | Partial | Dec&nbsp;20,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Designator Shapes](https://steamcommunity.com/sharedfiles/filedetails/?id=1235181370) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [DragSelect](https://steamcommunity.com/sharedfiles/filedetails/?id=2599942235) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -239,8 +240,8 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Vanilla Weapons Expanded - Frontier](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918139) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Weapons Expanded - Grenades](https://steamcommunity.com/sharedfiles/filedetails/?id=2194472657) | Partial | Dec&nbsp;6,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Weapons Expanded - Heavy Weapons](https://steamcommunity.com/sharedfiles/filedetails/?id=2329126791) | Partial | Dec&nbsp;6,&nbsp;2026 | — | A difference between the host and the joined player was found. Found by the automatic test and not yet confirmed. |
-| [Vanilla Weapons Expanded - Laser](https://steamcommunity.com/sharedfiles/filedetails/?id=1989352844) | Partial | Dec&nbsp;3,&nbsp;2026 | — | Reloading a save made while a laser beam is firing can cause a drawing error. Install the [Laser Beam Save Fix](mods/LaserBeamSaveFix) to fix it. |
-| [Vanilla Weapons Expanded - Non-Lethal](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918354) | Partial | Dec&nbsp;6,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Vanilla Weapons Expanded - Laser](https://steamcommunity.com/sharedfiles/filedetails/?id=1989352844) | Partial | Dec&nbsp;24,&nbsp;2026 | — | Reloading a save made while a laser beam is firing can cause a drawing error. Install the [Laser Beam Save Fix](mods/LaserBeamSaveFix) to fix it. |
+| [Vanilla Weapons Expanded - Non-Lethal](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918354) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vehicle Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404) | Partial | Dec&nbsp;23,&nbsp;2026 | 1.7.2537 | None known. Vehicle combat is not fully tested. |
 | [Vehicle Map Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3426502333) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Visceral Anatomy - Gore &#38; Regeneration](https://steamcommunity.com/sharedfiles/filedetails/?id=3826188628) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
