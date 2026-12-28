@@ -1,5 +1,10 @@
 # Rimworld Multiplayer compatibility
 
+<a href="https://ko-fi.com/general1337"><img src="workshop-images/ko-fi.png" alt="Ko-fi" width="186" align="middle"></a>
+<a href="https://afdian.com/a/General1337"><img src="workshop-images/afdian.png" alt="Afdian" width="111" align="middle"></a>
+<a href="https://discord.gg/92jb2ZQAaC"><picture><source media="(prefers-color-scheme: dark)" srcset="workshop-images/discord.png"><img src="readme-images/discord-light.png" alt="Discord" width="180" align="middle"></picture></a>&nbsp;&nbsp;
+<a href="https://github.com/General1337/RimworldMP-Compatibility/"><picture><source media="(prefers-color-scheme: dark)" srcset="workshop-images/github.png"><img src="readme-images/github-light.png" alt="GitHub" width="128" align="middle"></picture></a>
+
 Make your mod, or someone else's, work in [Rimworld Multiplayer](https://steamcommunity.com/sharedfiles/filedetails/?id=3825809806). This repository has the
 library mods use to talk to Rimworld Multiplayer, an example and a growing set of
 compatibility add-ons for popular mods.
