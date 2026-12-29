@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,774 mods. Updated December 26, 2026.
+2,777 mods. Updated December 28, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 13 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 243 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 246 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 6 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,510 | Ran cleanly in repeated community multiplayer sessions. |
@@ -38,14 +38,15 @@ Dates show the latest documented test for the listed result. A dash means the de
 | --- | --- | --- | --- | --- |
 | [&#91;DN&#93; Custom Mote Maker](https://steamcommunity.com/sharedfiles/filedetails/?id=2608665616) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [&#91;ER&#93; RimRecruitment](https://steamcommunity.com/sharedfiles/filedetails/?id=3687268393) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [&#91;LFS&#93; UI Rethemed - Work](https://steamcommunity.com/sharedfiles/filedetails/?id=3835296643) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Other UI Rethemed modules are not tested. |
+| [&#91;LFS&#93; UI Rethemed - Colonist Card](https://steamcommunity.com/sharedfiles/filedetails/?id=3828206639) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [&#91;LFS&#93; UI Rethemed - Work](https://steamcommunity.com/sharedfiles/filedetails/?id=3835296643) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Other UI Rethemed modules are not tested. |
 | [&#91;Ling&#93; Move Steam Geyser](https://steamcommunity.com/sharedfiles/filedetails/?id=1547361568) | Partial | Dec&nbsp;5,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [&#91;RH2&#93; Faction: V.O.I.D.](https://steamcommunity.com/sharedfiles/filedetails/?id=2883208829) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Faction contact, conquest and raids are not tested. |
 | [&#91;sbz&#93; Neat Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3416243474) | Partial | Dec&nbsp;6,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [&#91;WG&#93; WOWGAG's Performance Patch](https://steamcommunity.com/sharedfiles/filedetails/?id=3797541313) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [A RimWorld of Magic (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3823345404) | Partial | Dec&nbsp;23,&nbsp;2026 | 1.7.2.115 | None known. Not every spell or class is tested. |
 | [AAAA(Allowed Area Automatic Adapter)](https://steamcommunity.com/sharedfiles/filedetails/?id=3264193512) | Partial | Dec&nbsp;16,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Achtung&#33;](https://steamcommunity.com/sharedfiles/filedetails/?id=730936602) | Partial | Dec&nbsp;19,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Achtung&#33;](https://steamcommunity.com/sharedfiles/filedetails/?id=730936602) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Adaptive Storage Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3033901359) | Partial | Dec&nbsp;18,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Allow Tool](https://steamcommunity.com/sharedfiles/filedetails/?id=761421485) | Partial | Nov&nbsp;18,&nbsp;2026 | — | None known. Shift-drag and the other tools are not tested with separate colonies. |
 | [Alpha Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856) | Partial | Dec&nbsp;16,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -63,6 +64,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Biome Transitions](https://steamcommunity.com/sharedfiles/filedetails/?id=2814391846) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Blood Animations](https://steamcommunity.com/sharedfiles/filedetails/?id=3228047321) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Bunk Beds](https://steamcommunity.com/sharedfiles/filedetails/?id=2961752749) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Butter++ (Smooth FPS)](https://steamcommunity.com/sharedfiles/filedetails/?id=3643170015) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Camera+](https://steamcommunity.com/sharedfiles/filedetails/?id=867467808) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Cash Register](https://steamcommunity.com/sharedfiles/filedetails/?id=2506046833) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [CeleTech Arsenal MKIII](https://steamcommunity.com/sharedfiles/filedetails/?id=3446237098) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -91,7 +93,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Gene Siphon](https://steamcommunity.com/sharedfiles/filedetails/?id=3846680336) | Partial | Dec&nbsp;11,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Geological Landforms](https://steamcommunity.com/sharedfiles/filedetails/?id=2773943594) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Giddy-Up 2 - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3674332861) | Partial | Dec&nbsp;2,&nbsp;2026 | 2.2.5 | None known. Not fully tested yet. |
-| [GUILD FACTION ADD-ON - Isekai RPG Leveling](https://steamcommunity.com/sharedfiles/filedetails/?id=3718568958) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [GUILD FACTION ADD-ON - Isekai RPG Leveling](https://steamcommunity.com/sharedfiles/filedetails/?id=3718568958) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Gunplay](https://steamcommunity.com/sharedfiles/filedetails/?id=2034896549) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Hacking Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3573344880) | Partial | Dec&nbsp;10,&nbsp;2026 | — | The host and joined player see different information on something this mod adds. The joined player's info pane on hackable buildings (cyberdeck, black box, data center, encrypted crate, mechhive disruptor turret) leaves out the Security hackset line the host sees. |
 | [Hegemony - Faction Territories and Vassalage 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3825320105) | Partial | Nov&nbsp;17,&nbsp;2026 | — | None known. Vassals, diplomacy, wars, economy and caravans are not tested. |
@@ -113,12 +115,12 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Level Up!](https://steamcommunity.com/sharedfiles/filedetails/?id=1701592470) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Loading Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=3535481557) | Partial | Dec&nbsp;3,&nbsp;2026 | — | Joined players see Rimworld Multiplayer's own join screen instead of this mod's progress bar. |
 | [Lumiore / 璐米欧儿](https://steamcommunity.com/sharedfiles/filedetails/?id=3831027145) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [LWM's Deep Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3532608331) | Partial | Dec&nbsp;25,&nbsp;2026 | — | Use this maintained version. The old Workshop item crashes on the Contents tab. |
-| [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | Dec&nbsp;26,&nbsp;2026 | 1.0.5 | Turning Magic Council on or off in Mod options only changes your own game. The host's setting decides it for everyone. |
+| [LWM's Deep Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3532608331) | Partial | Dec&nbsp;28,&nbsp;2026 | — | Use this maintained version. The old Workshop item crashes on the Contents tab. |
+| [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | Dec&nbsp;28,&nbsp;2026 | 1.0.5 | Turning Magic Council on or off in Mod options only changes your own game. The host's setting decides it for everyone. |
 | [Map Preview](https://steamcommunity.com/sharedfiles/filedetails/?id=2800857642) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Medieval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=2553700067) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Melee Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=2944488802) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Milira Faction: Milira Imperium](https://steamcommunity.com/sharedfiles/filedetails/?id=3588393755) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Milira Faction: Milira Imperium](https://steamcommunity.com/sharedfiles/filedetails/?id=3588393755) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Milira Tech: Milian Modification](https://steamcommunity.com/sharedfiles/filedetails/?id=3496629836) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Milira:Wings of Democracy](https://steamcommunity.com/sharedfiles/filedetails/?id=3626456960) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Misc. Training](https://steamcommunity.com/sharedfiles/filedetails/?id=717575199) | Partial | Dec&nbsp;6,&nbsp;2026 | — | None known. Practice orders are not tested yet. |
@@ -131,7 +133,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Nice Inventory Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3609897594) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Nice Plants Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3685058533) | Partial | Dec&nbsp;23,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Nice Research Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3773496046) | Partial | Dec&nbsp;11,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Nivarian Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3624805128) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Nivarian Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3624805128) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=1414302321) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Outer Rim - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2919227155) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Outer Rim - Droid Depot](https://steamcommunity.com/sharedfiles/filedetails/?id=3096501398) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -184,6 +186,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Trading Spot](https://steamcommunity.com/sharedfiles/filedetails/?id=3507108484) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [True Levels](https://steamcommunity.com/sharedfiles/filedetails/?id=3827919030) | Partial | Dec&nbsp;12,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Unique Weapons Unbound](https://steamcommunity.com/sharedfiles/filedetails/?id=3707263149) | Partial | Dec&nbsp;21,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Universal Blueprints](https://steamcommunity.com/sharedfiles/filedetails/?id=3540066516) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Useful Marks](https://steamcommunity.com/sharedfiles/filedetails/?id=3506573327) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Animals Expanded — Endangered](https://steamcommunity.com/sharedfiles/filedetails/?id=2366589898) | Partial | Dec&nbsp;3,&nbsp;2026 | — | When a joined player releases an endangered animal to repopulate, the host's colony receives the goodwill. A button of this mod opens its window on the wrong player's screen. |
 | [Vanilla Animals Expanded — Royal Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2858079457) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -201,7 +204,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Vanilla Factions Expanded - Classical](https://steamcommunity.com/sharedfiles/filedetails/?id=2787850474) | Partial | Nov&nbsp;20,&nbsp;2026 | — | The host and joined player see different buttons. Found by the automatic test and not yet confirmed. |
 | [Vanilla Factions Expanded - Insectoids 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3309003431) | Partial | Dec&nbsp;2,&nbsp;2026 | — | The host and a joined player saw something different. Found by the automatic test and not yet confirmed. |
 | [Vanilla Factions Expanded - Medieval 2](https://steamcommunity.com/sharedfiles/filedetails/?id=3444347874) | Partial | Dec&nbsp;1,&nbsp;2026 | — | A button of this mod may give a joined player a different result. Found by the automatic test and not yet confirmed. |
-| [Vanilla Factions Expanded - Tribals](https://steamcommunity.com/sharedfiles/filedetails/?id=3079786283) | Partial | Dec&nbsp;14,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Vanilla Factions Expanded - Tribals](https://steamcommunity.com/sharedfiles/filedetails/?id=3079786283) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Fishing Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1914064942) | Partial | Dec&nbsp;3,&nbsp;2026 | — | New catches can go to the wrong colony. Install the [Vanilla Fishing add-on](mods/VanillaFishingMultiplayer) to fix it. |
 | [Vanilla Furniture Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1718190143) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Furniture Expanded - Architect](https://steamcommunity.com/sharedfiles/filedetails/?id=2608762624) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -265,7 +268,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Vanilla Weapons Expanded - Non-Lethal](https://steamcommunity.com/sharedfiles/filedetails/?id=2454918354) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vehicle Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3014915404) | Partial | Dec&nbsp;23,&nbsp;2026 | 1.7.2537 | None known. Vehicle combat is not fully tested. |
 | [Vehicle Interior Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3184281714) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Vehicle Map Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3426502333) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Vehicle Map Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3426502333) | Partial | Dec&nbsp;28,&nbsp;2026 | 1.7.127 | None known. Not fully tested yet. |
 | [Visceral Anatomy - Gore &#38; Regeneration](https://steamcommunity.com/sharedfiles/filedetails/?id=3826188628) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Visible Raid Points](https://steamcommunity.com/sharedfiles/filedetails/?id=2562730174) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [VPE - Luminis](https://steamcommunity.com/sharedfiles/filedetails/?id=3559834496) | Partial | Dec&nbsp;12,&nbsp;2026 | — | None known. Not fully tested yet. |
