@@ -1,6 +1,6 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,777 mods. Updated December 28, 2026.
+2,777 mods. Updated December 29, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
@@ -188,7 +188,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Unique Weapons Unbound](https://steamcommunity.com/sharedfiles/filedetails/?id=3707263149) | Partial | Dec&nbsp;21,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Universal Blueprints](https://steamcommunity.com/sharedfiles/filedetails/?id=3540066516) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Useful Marks](https://steamcommunity.com/sharedfiles/filedetails/?id=3506573327) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Vanilla Animals Expanded — Endangered](https://steamcommunity.com/sharedfiles/filedetails/?id=2366589898) | Partial | Dec&nbsp;3,&nbsp;2026 | — | When a joined player releases an endangered animal to repopulate, the host's colony receives the goodwill. A button of this mod opens its window on the wrong player's screen. |
+| [Vanilla Animals Expanded — Endangered](https://steamcommunity.com/sharedfiles/filedetails/?id=2366589898) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A button of this mod opens its window on the wrong player's screen. Found by the automatic test and not yet confirmed. |
 | [Vanilla Animals Expanded — Royal Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2858079457) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Animals Expanded — Waste Animals](https://steamcommunity.com/sharedfiles/filedetails/?id=2962126499) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Apparel Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=1814987817) | Partial | Dec&nbsp;6,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -277,7 +277,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Wooden Cart (小推车：运输与效率)](https://steamcommunity.com/sharedfiles/filedetails/?id=3821164503) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [World Map Beautification Project (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=3266720501) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [World of Naruto](https://steamcommunity.com/sharedfiles/filedetails/?id=3025338958) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Yet Another Research Tree (YART)](https://steamcommunity.com/sharedfiles/filedetails/?id=3745434121) | Partial | Dec&nbsp;24,&nbsp;2026 | — | A guest can start research with Start Now, but the project can be missing from the YART queue in separate colonies. |
+| [Yet Another Research Tree (YART)](https://steamcommunity.com/sharedfiles/filedetails/?id=3745434121) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Zombieland](https://steamcommunity.com/sharedfiles/filedetails/?id=928376710) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [联合重工-UF Heavy Industries](https://steamcommunity.com/sharedfiles/filedetails/?id=3555662938) | Partial | Dec&nbsp;9,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [萌螈内容拓展：绘卷江湖 &#124; MoeLotl Content Expansion: Painted Jianghu](https://steamcommunity.com/sharedfiles/filedetails/?id=3795055620) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
