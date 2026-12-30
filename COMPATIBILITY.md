@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,781 mods. Updated December 30, 2026.
+2,782 mods. Updated December 30, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 13 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 250 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 251 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 6 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,510 | Ran cleanly in repeated community multiplayer sessions. |
@@ -70,7 +70,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Camera+](https://steamcommunity.com/sharedfiles/filedetails/?id=867467808) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Cash Register](https://steamcommunity.com/sharedfiles/filedetails/?id=2506046833) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [CeleTech Arsenal MKIII](https://steamcommunity.com/sharedfiles/filedetails/?id=3446237098) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Character Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=1874644848) | Partial | Dec&nbsp;23,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Character Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=1874644848) | Partial | Dec&nbsp;30,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Choose Where To Land](https://steamcommunity.com/sharedfiles/filedetails/?id=3537970831) | Partial | Dec&nbsp;16,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Choose Your Medicine](https://steamcommunity.com/sharedfiles/filedetails/?id=2937201140) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Combat Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=3822862833) | Partial | Dec&nbsp;29,&nbsp;2026 | 17.0.0.0 | None known. Not fully tested yet. |
@@ -111,6 +111,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [IsoRimZ](https://steamcommunity.com/sharedfiles/filedetails/?id=3824503834) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Job In Bar](https://steamcommunity.com/sharedfiles/filedetails/?id=2086300611) | Partial | Dec&nbsp;12,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Jujutsu Kaisen](https://steamcommunity.com/sharedfiles/filedetails/?id=3658634704) | Partial | Dec&nbsp;5,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Keyz' Allow Utilities](https://steamcommunity.com/sharedfiles/filedetails/?id=3524716849) | Partial | Dec&nbsp;30,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Kiiro Story: Events Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3036480100) | Partial | Dec&nbsp;25,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Kindred - Vampires & Werewolves of the Rim &#124; VtM &#124; WtA](https://steamcommunity.com/sharedfiles/filedetails/?id=3813009890) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Layered Apparel 2.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3632480044) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
@@ -136,7 +137,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Nice Inventory Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3609897594) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Nice Plants Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3685058533) | Partial | Dec&nbsp;23,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Nice Research Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3773496046) | Partial | Dec&nbsp;11,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Nivarian Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3624805128) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Nivarian Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3624805128) | Partial | Dec&nbsp;30,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=1414302321) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Outer Rim - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2919227155) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Outer Rim - Droid Depot](https://steamcommunity.com/sharedfiles/filedetails/?id=3096501398) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
