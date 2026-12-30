@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,782 mods. Updated December 30, 2026.
+2,783 mods. Updated December 30, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 13 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 251 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 252 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 6 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,510 | Ran cleanly in repeated community multiplayer sessions. |
@@ -122,6 +122,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | Dec&nbsp;28,&nbsp;2026 | 1.0.5 | Turning Magic Council on or off in Mod options only changes your own game. The host's setting decides it for everyone. |
 | [Map Preview](https://steamcommunity.com/sharedfiles/filedetails/?id=2800857642) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Medieval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=2553700067) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Medieval Quests and Events](https://steamcommunity.com/sharedfiles/filedetails/?id=3861233732) | Partial | Dec&nbsp;30,&nbsp;2026 | 0.1.0 | None known. Not fully tested yet. |
 | [Melee Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=2944488802) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Milira Expanded - Future Technology](https://steamcommunity.com/sharedfiles/filedetails/?id=3560043283) | Partial | Dec&nbsp;29,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Milira Faction: Milira Imperium](https://steamcommunity.com/sharedfiles/filedetails/?id=3588393755) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
