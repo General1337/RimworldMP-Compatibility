@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Vanilla Factions Expanded - Insectoids 2 - Multiplayer</name>
+  <author>Rimworld Multiplayer contributors</author>
+  <packageId>rimworldmultiplayer.insectoids</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <loadAfter>
+    <li>rimworld.multiplayer</li>
+    <li>OskarPotocki.VFE.Insectoid2</li>
+  </loadAfter>
+  <modDependencies>
+    <li><packageId>rimworld.multiplayer</packageId><displayName>RimWorld Multiplayer</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3825809806</steamWorkshopUrl></li>
+    <li><packageId>OskarPotocki.VFE.Insectoid2</packageId><displayName>Vanilla Factions Expanded - Insectoids 2</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3309003431</steamWorkshopUrl></li>
+  </modDependencies>
+  <description>Restores the native draft and undraft controls for player-owned hunter and defender insects on joined games. Workers keep their normal behavior.</description>
+</ModMetaData>
