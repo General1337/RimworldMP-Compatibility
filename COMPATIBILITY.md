@@ -1,6 +1,6 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,783 mods. Updated December 30, 2026.
+2,783 mods. Updated December 31, 2026.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
@@ -70,7 +70,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Camera+](https://steamcommunity.com/sharedfiles/filedetails/?id=867467808) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Cash Register](https://steamcommunity.com/sharedfiles/filedetails/?id=2506046833) | Partial | Dec&nbsp;3,&nbsp;2026 | — | A fix was tested but is not in a released update yet. |
 | [CeleTech Arsenal MKIII](https://steamcommunity.com/sharedfiles/filedetails/?id=3446237098) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Character Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=1874644848) | Partial | Dec&nbsp;30,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Character Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=1874644848) | Partial | Dec&nbsp;31,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Choose Where To Land](https://steamcommunity.com/sharedfiles/filedetails/?id=3537970831) | Partial | Dec&nbsp;16,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Choose Your Medicine](https://steamcommunity.com/sharedfiles/filedetails/?id=2937201140) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Combat Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=3822862833) | Partial | Dec&nbsp;29,&nbsp;2026 | 17.0.0.0 | None known. Not fully tested yet. |
