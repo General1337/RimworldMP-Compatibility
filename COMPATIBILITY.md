@@ -1,6 +1,6 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,783 mods. Updated December 31, 2026.
+2,783 mods. Updated January 1, 2027.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
@@ -161,7 +161,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Research Reinvented](https://steamcommunity.com/sharedfiles/filedetails/?id=2868392160) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [RimDark 40k - Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3267464767) | Partial | Dec&nbsp;2,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Rimefeller](https://steamcommunity.com/sharedfiles/filedetails/?id=1321849735) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [RimExodus — Seamless World](https://steamcommunity.com/sharedfiles/filedetails/?id=3790423611) | Partial | Dec&nbsp;29,&nbsp;2026 | 1.2.0 | A fix for this mod is in the next update. |
+| [RimExodus — Seamless World](https://steamcommunity.com/sharedfiles/filedetails/?id=3790423611) | Partial | Dec&nbsp;29,&nbsp;2026 | 1.2.0 | None known. Not fully tested yet. |
 | [RimHUD](https://steamcommunity.com/sharedfiles/filedetails/?id=1508850027) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [RimMarket](https://steamcommunity.com/sharedfiles/filedetails/?id=3817820660) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [RimQuest (Continued)](https://steamcommunity.com/sharedfiles/filedetails/?id=2263331727) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
