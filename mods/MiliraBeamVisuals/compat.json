@@ -1,0 +1,8 @@
+{
+  "mod": "Milira family (Ancot Library / Ariandel Library / Milira Imperium / PLA Milira)",
+  "workshop": "3665997350",
+  "status": "works",
+  "covers": "Ends the persistent beam mote when a laser projectile is removed on a multiplayer guest, both on the projectile's DeSpawn and after the mod's own Destroy override. Covers the listed Ancot, Ariandel, Milira Imperium and PLA Milira beam bullets. Passed a host-and-guest multiplayer test with no leftover beams. No effect in single player, where the mod's own fade is kept.",
+  "missing": "Relies on the private mote field being named 'mote' or 'beamMote' and on the bullet overriding Destroy. A mod update that renames those fields or removes the override falls back to clearing the mote only when the projectile leaves the map.",
+  "packageId": "rimworldmultiplayer.milirabeamvisuals"
+}
