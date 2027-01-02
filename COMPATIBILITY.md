@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,784 mods. Updated January 2, 2027.
+2,785 mods. Updated January 2, 2027.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 13 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 253 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 254 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 6 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,510 | Ran cleanly in repeated community multiplayer sessions. |
@@ -127,6 +127,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Melee Animation](https://steamcommunity.com/sharedfiles/filedetails/?id=2944488802) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Milira Expanded - Future Technology](https://steamcommunity.com/sharedfiles/filedetails/?id=3560043283) | Partial | Dec&nbsp;29,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Milira Faction: Milira Imperium](https://steamcommunity.com/sharedfiles/filedetails/?id=3588393755) | Partial | Dec&nbsp;28,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Milira Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3256974620) | Partial | Jan&nbsp;2,&nbsp;2027 | — | None known. Not fully tested yet. |
 | [Milira Tech: Milian Modification](https://steamcommunity.com/sharedfiles/filedetails/?id=3496629836) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Milira:Wings of Democracy](https://steamcommunity.com/sharedfiles/filedetails/?id=3626456960) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Misc. Training](https://steamcommunity.com/sharedfiles/filedetails/?id=717575199) | Partial | Dec&nbsp;6,&nbsp;2026 | — | None known. Practice orders are not tested yet. |
@@ -238,7 +239,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Vanilla Plants Expanded - More Plants](https://steamcommunity.com/sharedfiles/filedetails/?id=2748889667) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Plants Expanded - Mushrooms](https://steamcommunity.com/sharedfiles/filedetails/?id=3006389281) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Vanilla Plants Expanded - Succulents](https://steamcommunity.com/sharedfiles/filedetails/?id=2198652536) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Vanilla Psycasts Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2842502659) | Partial | Dec&nbsp;23,&nbsp;2026 | — | None known. Neutral and hostile colonies are refused on purpose. |
+| [Vanilla Psycasts Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=2842502659) | Partial | Jan&nbsp;2,&nbsp;2027 | — | None known. Neutral and hostile colonies are refused on purpose. |
 | [Vanilla Psycasts Expanded - Hemosage](https://steamcommunity.com/sharedfiles/filedetails/?id=2990596478) | Partial | Dec&nbsp;6,&nbsp;2026 | 1.0.2 | None known. Not fully tested yet. |
 | [Vanilla Psycasts Expanded - Puppeteer](https://steamcommunity.com/sharedfiles/filedetails/?id=3033779606) | Partial | Dec&nbsp;6,&nbsp;2026 | 1.0.3 | A fix was tested but is not in a released update yet. |
 | [Vanilla Quests Expanded - Drone Factory](https://steamcommunity.com/sharedfiles/filedetails/?id=3733951755) | Partial | Dec&nbsp;23,&nbsp;2026 | — | None known. Not fully tested yet. |
