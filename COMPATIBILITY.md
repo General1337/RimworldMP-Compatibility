@@ -1,11 +1,11 @@
 # RimWorld Multiplayer Mod Compatibility
 
-2,783 mods. Updated January 1, 2027.
+2,784 mods. Updated January 2, 2027.
 
 | Status | Mods | What it means |
 | --- | ---: | --- |
 | [Works in testing](#works-in-testing) | 13 | The tested multiplayer features worked. |
-| [Partial](#mods-with-known-issues) | 252 | Some features work and others have known issues or still need testing. |
+| [Partial](#mods-with-known-issues) | 253 | Some features work and others have known issues or still need testing. |
 | [Broken](#mods-with-known-issues) | 2 | A known issue affects multiplayer. |
 | [Broken upstream](#mods-with-known-issues) | 6 | The Workshop version has an issue in RimWorld 1.7, including single-player. |
 | [Community-clean](#community-clean) | 2,510 | Ran cleanly in repeated community multiplayer sessions. |
@@ -59,6 +59,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Apex Mechanoids](https://steamcommunity.com/sharedfiles/filedetails/?id=3792325789) | Partial | Dec&nbsp;10,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [As above, So below II](https://steamcommunity.com/sharedfiles/filedetails/?id=3776015553) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Only the stair view and selected level are tested. |
 | [Asimov](https://steamcommunity.com/sharedfiles/filedetails/?id=3096481956) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Atmosphere Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3830470974) | Partial | Jan&nbsp;2,&nbsp;2027 | — | None known. Not fully tested yet. |
 | [Better Architect Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3563882422) | Partial | Dec&nbsp;16,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Better Pawn Control](https://steamcommunity.com/sharedfiles/filedetails/?id=1541460369) | Partial | Dec&nbsp;26,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Better Workbench Management](https://steamcommunity.com/sharedfiles/filedetails/?id=935982361) | Partial | Dec&nbsp;16,&nbsp;2026 | 1.6.1.3 | None known. Not fully tested yet. |
@@ -119,7 +120,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Loading Progress](https://steamcommunity.com/sharedfiles/filedetails/?id=3535481557) | Partial | Dec&nbsp;3,&nbsp;2026 | — | Joined players see Rimworld Multiplayer's own join screen instead of this mod's progress bar. |
 | [Lumiore / 璐米欧儿](https://steamcommunity.com/sharedfiles/filedetails/?id=3831027145) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [LWM's Deep Storage](https://steamcommunity.com/sharedfiles/filedetails/?id=3532608331) | Partial | Dec&nbsp;28,&nbsp;2026 | — | Use maintained Workshop item 3532608331 on RimWorld 1.7 (legacy item 1617282896 crashes on the Contents tab). |
-| [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | Dec&nbsp;28,&nbsp;2026 | 1.0.5 | Turning Magic Council on or off in Mod options only changes your own game. The host's setting decides it for everyone. |
+| [MANA ODYSSEY](https://steamcommunity.com/sharedfiles/filedetails/?id=3846855664) | Partial | Jan&nbsp;2,&nbsp;2027 | 1.0.5.1 | Turning Magic Council on or off in Mod options only changes your own game. The host's setting decides it for everyone. |
 | [Map Preview](https://steamcommunity.com/sharedfiles/filedetails/?id=2800857642) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Medieval Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=2553700067) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Medieval Quests and Events](https://steamcommunity.com/sharedfiles/filedetails/?id=3861233732) | Partial | Dec&nbsp;30,&nbsp;2026 | 0.1.0 | None known. Not fully tested yet. |
@@ -138,7 +139,7 @@ Dates show the latest documented test for the listed result. A dash means the de
 | [Nice Inventory Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3609897594) | Partial | Dec&nbsp;3,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Nice Plants Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=3685058533) | Partial | Dec&nbsp;23,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Nice Research Tab](https://steamcommunity.com/sharedfiles/filedetails/?id=3773496046) | Partial | Dec&nbsp;11,&nbsp;2026 | — | None known. Not fully tested yet. |
-| [Nivarian Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3624805128) | Partial | Dec&nbsp;30,&nbsp;2026 | — | None known. Not fully tested yet. |
+| [Nivarian Race](https://steamcommunity.com/sharedfiles/filedetails/?id=3624805128) | Partial | Jan&nbsp;2,&nbsp;2027 | — | None known. Not fully tested yet. |
 | [Numbers](https://steamcommunity.com/sharedfiles/filedetails/?id=1414302321) | Partial | Dec&nbsp;1,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Outer Rim - Core](https://steamcommunity.com/sharedfiles/filedetails/?id=2919227155) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
 | [Outer Rim - Droid Depot](https://steamcommunity.com/sharedfiles/filedetails/?id=3096501398) | Partial | Dec&nbsp;24,&nbsp;2026 | — | None known. Not fully tested yet. |
